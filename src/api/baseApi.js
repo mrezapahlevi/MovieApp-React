@@ -13,7 +13,7 @@ const api = () =>
       Authorization: `Bearer ${API_KEY}`,
     },
     params: {
-      language: "id-ID",
+      // language: "id-ID",
     },
   });
 

@@ -8,6 +8,7 @@
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #010101;
 }
 
 #root {
@@ -20,4 +21,22 @@ body {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+/* Styling untuk pagination bullet */
+.swiper-pagination-bullet {
+  background-color: white !important; /* Warna bullet yang tidak aktif */
+  opacity: 0.6; /* Bullet tidak aktif lebih transparan */
+  transition: background-color 0.3s ease, opacity 0.3s ease; /* Animasi transisi */
+}
+
+/* Styling untuk bullet yang aktif */
+.swiper-pagination-bullet-active {
+  background-color: red !important; /* Warna bullet yang aktif */
+  opacity: 1; /* Bullet aktif sepenuhnya tidak transparan */
+}
+
+/* Styling untuk bullet yang dihover (opsional) */
+.swiper-pagination-bullet:hover {
+  background-color: rgba(255, 0, 0, 0.7); /* Mengubah warna saat hover */
 }

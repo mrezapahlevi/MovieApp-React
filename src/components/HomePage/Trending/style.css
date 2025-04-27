@@ -1,0 +1,40 @@
+#trending .trending {
+  display: flex;
+  justify-content: space-between;
+  margin: 2rem 0;
+
+  padding: 0 4rem;
+}
+
+#trending .trending > h3 {
+  color: #fff;
+  font-size: 30px;
+}
+
+#trending .trending .movie_list {
+  display: flex;
+  gap: 1.25rem;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+#trending .trending_card {
+  display: flex;
+  flex-direction: column;
+  width: 155px;
+}
+
+@media (min-width: 768px) {
+  #trending .trending_card {
+    width: 170px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #trending .trending_card {
+    width: 200px;
+  }
+}

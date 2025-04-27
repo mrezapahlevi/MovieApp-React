@@ -1,6 +1,7 @@
 import Router from "./Router";
-import "./App.css";
 import "swiper/css";
+import "swiper/css/pagination";
+import "./App.css";
 
 function App() {
   return (

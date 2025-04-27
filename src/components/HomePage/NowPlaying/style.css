@@ -1,18 +1,18 @@
-.movie_card {
+#now_playing .movie_card {
   width: 100%;
   height: 100vh;
   overflow: hidden;
   position: relative;
 }
 
-.movie_card > img {
+#now_playing .movie_card > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-.movie_info_container {
+#now_playing .movie_info_container {
   background-image: radial-gradient(
     ellipse at right top,
     #00000040 40%,
@@ -24,7 +24,7 @@
   height: 100vh;
 }
 
-.movie_info {
+#now_playing .movie_info {
   width: 80%;
   height: 100%;
   display: flex;
@@ -37,7 +37,7 @@
   padding-left: 100px;
 }
 
-.movie_title {
+#now_playing .movie_title {
   font-size: 50px;
   color: #fff;
   font-weight: 600;
@@ -45,14 +45,14 @@
   margin-bottom: 10px;
 }
 
-.movie_overview {
+#now_playing .movie_overview {
   font-size: 20px;
   margin-top: 20px;
   font-weight: 400;
   line-height: 1.5;
 }
 
-.movie_button {
+#now_playing .movie_button {
   position: relative;
   display: inline-block;
   margin-top: 30px;
@@ -70,6 +70,6 @@
   transition: background-color 0.3s ease;
 }
 
-.movie_button:hover {
+#now_playing .movie_button:hover {
   background-color: #bf0810;
 }

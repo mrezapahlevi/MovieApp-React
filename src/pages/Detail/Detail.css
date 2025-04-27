@@ -1,0 +1,206 @@
+.movie-detail-container {
+  color: white;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.movie-hero {
+  height: 90vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 2rem;
+}
+
+.movie-hero-content {
+  display: flex;
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 2rem;
+}
+
+.movie-poster {
+  flex: 0 0 300px;
+}
+
+.movie-poster img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.movie-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 1rem;
+}
+
+.movie-title {
+  font-size: 3rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.age-rating {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.movie-meta {
+  display: flex;
+  gap: 1rem;
+  color: #d2d2d2;
+}
+
+.movie-actions {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.play-button {
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.play-button:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.secondary-button {
+  background-color: rgba(109, 109, 110, 0.7);
+  color: white;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.secondary-button:hover {
+  background-color: rgba(109, 109, 110, 0.5);
+}
+
+.movie-overview {
+  max-width: 800px;
+  line-height: 1.5;
+}
+
+.movie-overview:not(.expanded) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.toggle-overview {
+  background: none;
+  border: none;
+  color: #d2d2d2;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+.toggle-overview:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.movie-tagline {
+  font-style: italic;
+  color: #d2d2d2;
+}
+
+.movie-detail-section {
+  width: 90%;
+  max-width: 1400px;
+  margin: 2rem auto;
+  display: flex;
+  gap: 3rem;
+}
+
+.detail-column {
+  flex: 1;
+}
+
+.detail-column h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.detail-item {
+  margin-bottom: 1rem;
+  display: flex;
+}
+
+.detail-label {
+  font-weight: bold;
+  min-width: 150px;
+  color: #d2d2d2;
+}
+
+.genres-list,
+.languages-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.genre-tag,
+.language-tag {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+.companies-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.company-item {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.company-logo {
+  max-height: 40px;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+.loading,
+.error {
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.5rem;
+}

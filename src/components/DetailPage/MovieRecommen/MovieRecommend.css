@@ -1,0 +1,129 @@
+#movie-recommend.recommendations-section {
+  padding: 2rem 0;
+  color: white;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+#movie-recommend .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+#movie-recommend .section-title {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+#movie-recommend .toggle-expand {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+#movie-recommend .toggle-expand:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+#movie-recommend .recommendations-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+#movie-recommend .recommendation-card {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#movie-recommend .recommendation-card:hover {
+  transform: scale(1.05);
+}
+
+#movie-recommend .movie-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+#movie-recommend .movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#movie-recommend .poster-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#movie-recommend .poster-placeholder svg {
+  width: 50%;
+  height: 50%;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+#movie-recommend .movie-info {
+  padding: 0 0.2rem;
+}
+
+#movie-recommend .movie-title {
+  font-size: 0.9rem;
+  margin: 0 0 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#movie-recommend .movie-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#movie-recommend .vote-average {
+  color: #e50914;
+  font-weight: bold;
+}
+
+#movie-recommend .load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+#movie-recommend @media (max-width: 768px) {
+  #movie-recommend .recommendations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  #movie-recommend .section-title {
+    font-size: 1.5rem;
+  }
+}
+
+#movie-recommend @media (max-width: 480px) {
+  #movie-recommend .recommendations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}

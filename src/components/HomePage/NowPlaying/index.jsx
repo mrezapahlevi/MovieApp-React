@@ -31,16 +31,17 @@ function NowPlaying() {
     getData();
   }, []);
   return (
-    <div className="fade_in now_playing">
-      <Swiper
-        className="mySwiper"
-        pagination={{
-          dynamicBullets: true,
-        }}
-        modulues={[Pagination]}
-      >
+    <div id="now_playing" className="fade_in now_playing">
+      <Swiper className="mySwiper" pagination={true} modules={[Pagination]}>
         {data?.map((movie, index) => {
-          const { id, title, overview, backdrop_path, vote_average } = movie;
+          const {
+            id,
+            title,
+            overview,
+            backdrop_path,
+            vote_average,
+            first_air_date,
+          } = movie;
           return (
             <SwiperSlide key={id}>
               <div className="movie_card">
@@ -48,7 +49,10 @@ function NowPlaying() {
               </div>
               <div className="movie_info_container">
                 <div className="movie_info">
-                  <Link to={`/movie/${id}`} className={`movie_title`}>
+                  <Link
+                    to={`/${first_air_date ? "tv" : "movie"}/detail/${id}`}
+                    className={`movie_title`}
+                  >
                     {title}
                   </Link>
                   <div className="movie_rate">

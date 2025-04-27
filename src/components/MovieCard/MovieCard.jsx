@@ -1,0 +1,28 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import "./MovieCard.css";
+import { BACKDROP_URL, POSTER_URL } from "../../api/baseApi";
+import Rate from "../Rate/Rate";
+
+function MovieCard({ movie }) {
+  return (
+    <div id="movie_card">
+      <Link className="movie_card">
+        <img
+          src={`${POSTER_URL}${movie.poster_path}`}
+          alt={movie.title}
+          className="movie_card_img"
+        />
+        <div className="movie_info_container">
+          <div className="movie_info">
+            <h2>{movie.title}</h2>
+            <Rate value={movie.vote_average} />
+            {/* <p>{movie.overview}</p> */}
+          </div>
+        </div>
+      </Link>
+    </div>
+  );
+}
+
+export default MovieCard;
