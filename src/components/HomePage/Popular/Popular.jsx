@@ -407,7 +407,7 @@ const PopularList = ({ movies }) => {
       <div className="movie-card"></div>
       {movies?.map((movie) => (
         <Link
-          to={`/movie/detail/${movie.id}`}
+          to={`/movie/${movie.id}`}
           key={movie.id}
           className="movie-card"
           draggable={false}

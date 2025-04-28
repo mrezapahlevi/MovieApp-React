@@ -11,34 +11,41 @@ function CardList({ children, title }) {
   const scrollRef = useRef(null);
   const titleRef = useRef(null);
   const titleTopRef = useRef(null);
+
   useEffect(() => {
-    const movie = scrollRef.current.querySelectorAll(".movie-card");
-    const handleClick = (ev) => {
-      ev.preventDefault();
-    };
+    if (scrollRef.current) {
+      const container = scrollRef.current;
+      const handleWheel = (e) => {
+        const atLeft = container.scrollLeft === 0;
+        const atRight =
+          Math.ceil(container.scrollLeft + container.clientWidth) >=
+          container.scrollWidth;
 
-    // Jika isDragging true, tambahkan event listener
-    if (isDragging) {
-      for (let i = 0; i < movie.length; i++) {
-        const element = movie[i];
-        element.addEventListener("click", handleClick);
-      }
-    } else {
-      // Jika isDragging false, hapus semua event listener
-      for (let i = 0; i < movie.length; i++) {
-        const element = movie[i];
-        element.removeEventListener("click", handleClick);
-      }
+        console.log(atRight);
+
+        // Jika belum mentok kiri/kanan, gunakan scroll horizontal
+        if (!atLeft && !atRight) {
+          e.preventDefault();
+          container.scrollLeft += e.deltaY;
+        } else if ((atLeft && e.deltaY < 0) || (atRight && e.deltaY > 0)) {
+          // Sudah mentok dan user mau scroll ke arah luar -> biarkan scroll vertikal
+          // Jadi tidak ada preventDefault di sini
+        } else {
+          // Masih bisa scroll ke arah sebaliknya
+          e.preventDefault();
+          container.scrollLeft += e.deltaY;
+        }
+      };
+
+      container.addEventListener("wheel", handleWheel, {
+        passive: false,
+      });
+
+      return () => {
+        container.removeEventListener("wheel", handleWheel);
+      };
     }
-
-    // Cleanup function to remove event listeners when component unmounts
-    return () => {
-      for (let i = 0; i < movie.length; i++) {
-        const element = movie[i];
-        element.removeEventListener("click", handleClick);
-      }
-    };
-  }, [isDragging]); // Dependency on isDragging
+  }, []);
 
   const handleMouseDown = (e) => {
     console.log(e);
@@ -52,15 +59,17 @@ function CardList({ children, title }) {
 
   const handleMouseMove = (e) => {
     if (!isDragging) return;
+    scrollRef.current.classList.add("dragging");
+
     const distance = e.clientX - startX;
     scrollRef.current.scrollLeft = scrollLeft - distance;
   };
 
   const handleMouseUp = (e) => {
-    setIsDragging(false);
-    if (!isDragging) {
-      e.preventDefault();
+    if (isDragging) {
+      scrollRef.current.classList.remove("dragging");
     }
+    setIsDragging(false);
   };
 
   const handleMouseLeave = () => {
@@ -105,9 +114,8 @@ function CardList({ children, title }) {
       const scale = Math.max(0, 1 - scrollPosition / 200);
       titleRef.current.style.transform = `scale(${scale})`;
 
-      // const opacity = Math.min(1, scrollPosition / 200);
-      // titleTopRef.current.style.opacity = opacity;
-      // console.log(titleTopRef.current.style);
+      const opacity = Math.min(1, scrollPosition / 200);
+      titleTopRef.current.style.transform = `scale(${opacity})`;
     }
   };
   return (
@@ -126,7 +134,7 @@ function CardList({ children, title }) {
           </div>
         )}
         <div
-          className="scroll-container"
+          className={`scroll-container`}
           ref={scrollRef}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
