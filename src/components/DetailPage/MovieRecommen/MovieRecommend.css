@@ -111,7 +111,7 @@
   margin-top: 1rem;
 }
 
-#movie-recommend @media (max-width: 768px) {
+@media (max-width: 768px) {
   #movie-recommend .recommendations-grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 1rem;
@@ -122,7 +122,7 @@
   }
 }
 
-#movie-recommend @media (max-width: 480px) {
+@media (max-width: 480px) {
   #movie-recommend .recommendations-grid {
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }

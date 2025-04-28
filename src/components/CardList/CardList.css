@@ -1,0 +1,90 @@
+.title-top {
+  opacity: 0;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-list {
+  width: 100%;
+  /* height: 100%; */
+  margin: 1rem auto;
+}
+
+.card-list .title {
+  width: 200px;
+  height: 300px;
+  margin-right: 20px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+
+.card-list .title p {
+  font-size: 2rem;
+  position: relative;
+  color: #fff;
+}
+
+.card-list .title p::after {
+  border: 1px solid var(--primary-color);
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 30%;
+}
+
+.scroll-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  transition: all 0.5s ease;
+}
+
+.scroll-content {
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  height: 100%;
+  z-index: 100;
+  transition: all 0.5s ease;
+  gap: 15px;
+}
+
+.scroll-view {
+  width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  cursor: pointer;
+  font-size: 20px;
+  position: relative;
+}
+@media (max-width: 600px) {
+  .card-list {
+    height: 200px;
+    position: relative;
+    margin-bottom: 60px;
+  }
+
+  .scroll-container {
+    overflow: auto;
+  }
+
+  .card-list .title {
+    width: max-content;
+    height: max-content;
+    position: absolute;
+    top: -40px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .card-list .title p {
+    font-size: 1rem;
+  }
+}

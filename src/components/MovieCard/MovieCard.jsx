@@ -7,7 +7,7 @@ import Rate from "../Rate/Rate";
 function MovieCard({ movie }) {
   return (
     <div id="movie_card">
-      <Link className="movie_card">
+      <Link className="movie_card" to={`/movie/detail/${movie.id}`}>
         <img
           src={`${POSTER_URL}${movie.poster_path}`}
           alt={movie.title}
