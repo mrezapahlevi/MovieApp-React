@@ -1,23 +1,30 @@
 import React, { useEffect, useState } from "react";
 import Toggle from "../../Toggle/Toggle";
-import "./style.css";
+import "./Trending.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { getTrending } from "../../../api/movieApi";
 import MovieCard from "../../MovieCard/MovieCard";
+import Dropdown from "../../Dropdown/Dropdown";
 
 function Trending() {
   const [data, setData] = useState([]);
   const [toggleActive, setToggleActive] = useState("day");
+  const [dropdownActive, setdropdownActive] = useState("movie");
   const [firstLoad, setFirstLoad] = useState(true);
   const toggles = [
     { id: "day", label: "Today" },
     { id: "week", label: "This Week" },
   ];
 
+  const itemsDropdown = [
+    { value: "movie", label: "Movies" },
+    { value: "tv", label: "TV Shows" },
+  ];
   const getData = async () => {
     const params = {
-      type: toggleActive,
+      type: dropdownActive,
+      time: toggleActive,
     };
     try {
       const result = await getTrending(params);
@@ -35,7 +42,7 @@ function Trending() {
     if (!firstLoad) {
       getData();
     }
-  }, [toggleActive]);
+  }, [toggleActive, dropdownActive]);
 
   useEffect(() => {
     getData();
@@ -44,11 +51,14 @@ function Trending() {
     <div id="trending">
       <div id className="trending">
         <h3>🔥 Trending</h3>
-        <Toggle
-          toggles={toggles}
-          toggleActive={toggleActive}
-          handleChangeTonggle={setToggleActive}
-        />
+        <div className="trending-header">
+          <Dropdown items={itemsDropdown} onSelect={setdropdownActive} />
+          <Toggle
+            toggles={toggles}
+            toggleActive={toggleActive}
+            handleChangeTonggle={setToggleActive}
+          />
+        </div>
       </div>
       <Swiper
         slidesPerView={2}
@@ -66,7 +76,7 @@ function Trending() {
             slidesPerView: 4, // Untuk layar > 640px, tampilkan 2 slides
           },
           768: {
-            slidesPerView: 5, // Untuk layar > 768px, tampilkan 3 slides
+            slidesPerView: 3, // Untuk layar > 768px, tampilkan 3 slides
           },
         }}
       >

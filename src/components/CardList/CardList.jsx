@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import "./CardList.css";
 import { IoMdArrowForward } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
 
-function CardList({ children, title }) {
+function CardList({ children, title, dropdownTemplate }) {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
   const scrollRef = useRef(null);
   const titleRef = useRef(null);
   const titleTopRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -120,9 +122,12 @@ function CardList({ children, title }) {
   };
   return (
     <>
-      <p className="title-top" ref={titleTopRef}>
-        {title}
-      </p>
+      <div className="card-header">
+        <p className="header-title" ref={titleTopRef}>
+          {title}
+        </p>
+        {dropdownTemplate && dropdownTemplate()}
+      </div>
       <div
         id="card-list"
         className="card-list"
@@ -149,7 +154,7 @@ function CardList({ children, title }) {
         >
           <div className="scroll-content">
             {children}
-            <div className="scroll-view">
+            <div className="scroll-view" onClick={() => navigate("/movie")}>
               <IoMdArrowForward size={25} />
               <p>View All</p>
             </div>

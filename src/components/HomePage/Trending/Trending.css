@@ -11,6 +11,13 @@
   font-size: 30px;
 }
 
+#trending .trending .trending-header {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: center;
+}
+
 #trending .trending .movie_list {
   display: flex;
   gap: 1.25rem;

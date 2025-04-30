@@ -15,9 +15,7 @@ function NowPlaying() {
   const getData = async () => {
     try {
       const result = await getNowPlaying();
-      const sorted = result.results.sort(
-        (a, b) => b.overview.length - a.overview.length
-      );
+      const sorted = result.results;
       setData(sorted);
       console.log(result);
       setIsLoading(false);

@@ -9,13 +9,13 @@ function MovieCard({ movie }) {
     <div id="movie_card">
       <Link className="movie_card" to={`/movie/detail/${movie.id}`}>
         <img
-          src={`${POSTER_URL}${movie.poster_path}`}
+          src={`${BACKDROP_URL}${movie.backdrop_path}`}
           alt={movie.title}
           className="movie_card_img"
         />
         <div className="movie_info_container">
           <div className="movie_info">
-            <h2>{movie.title}</h2>
+            <h2>{movie.title || movie.original_name}</h2>
             <Rate value={movie.vote_average} />
             {/* <p>{movie.overview}</p> */}
           </div>

@@ -6,9 +6,8 @@ export const getNowPlaying = async () => {
 };
 
 export const getTrending = async (params) => {
-  const { type } = params;
-  console.log(type);
-  const response = await api().get(`/trending/movie/${type}`);
+  const { type, time } = params;
+  const response = await api().get(`/trending/${type}/${time}`);
   return response.data;
 };
 
@@ -25,9 +24,17 @@ export const getCredits = async (params) => {
   const response = await api().get(`/${type}/${id}/credits`);
   return response.data;
 };
+
 export const getTrailers = async (params) => {
   const { type, id } = params;
   console.log(params);
   const response = await api().get(`/${type}/${id}/videos`);
+  return response.data;
+};
+
+export const getPopulars = async (params) => {
+  const { type } = params;
+  console.log(params);
+  const response = await api().get(`/${type}/popular`);
   return response.data;
 };

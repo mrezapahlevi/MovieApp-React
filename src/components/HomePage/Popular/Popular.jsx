@@ -2,9 +2,16 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Popular.css";
 import CardList from "../../CardList/CardList";
+import { getPopulars } from "../../../api/movieApi";
+import Dropdown from "../../Dropdown/Dropdown";
 const Popular = () => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedValueDropdown, setSelectedValueDropdown] = useState({
+    value: "movie",
+    label: "Movies",
+  });
+
   const sliderRef = useRef(null);
   const navigate = useNavigate();
 
@@ -356,9 +363,31 @@ const Popular = () => {
     total_results: 999213,
   };
 
+  const itemsDropdown = [
+    { value: "movie", label: "Movies" },
+    { value: "tv", label: "TV Shows" },
+  ];
+
+  const getData = async () => {
+    setLoading(true);
+    const params = {
+      type: selectedValueDropdown.value,
+    };
+    try {
+      const result = await getPopulars(params);
+      setMovies(result.results);
+      console.log("popular", result);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    setMovies(mockPopular.results);
-  }, []);
+    getData();
+    // setMovies(mockPopular.results);
+  }, [selectedValueDropdown]);
 
   const scrollLeft = () => {
     if (sliderRef.current) {
@@ -382,15 +411,22 @@ const Popular = () => {
   //     return <div className="loading">Loading popular movies...</div>;
   //   }
 
+  const dropdownTemplate = () => {
+    return (
+      <Dropdown
+        items={itemsDropdown}
+        dropdownActive={selectedValueDropdown}
+        onSelect={setSelectedValueDropdown}
+      />
+    );
+  };
+
   return (
     <div id="popular">
-      <CardList title="👍 Popular">
-        <PopularList movies={movies} />
-      </CardList>
-      <CardList title="👍 Popular">
-        <PopularList movies={movies} />
-      </CardList>
-      <CardList title="👍 Popular">
+      <CardList
+        title={`Popular On ${selectedValueDropdown.label}`}
+        dropdownTemplate={dropdownTemplate}
+      >
         <PopularList movies={movies} />
       </CardList>
     </div>
@@ -407,7 +443,7 @@ const PopularList = ({ movies }) => {
       <div className="movie-card"></div>
       {movies?.map((movie) => (
         <Link
-          to={`/movie/${movie.id}`}
+          to={`/movie/detail/${movie.id}`}
           key={movie.id}
           className="movie-card"
           draggable={false}
@@ -421,13 +457,15 @@ const PopularList = ({ movies }) => {
             />
             <div className="movie-overlay">
               <div className="movie-info">
-                <h3 className="movie-title">{movie.title}</h3>
+                <h3 className="movie-title">
+                  {movie.title || movie.original_name}
+                </h3>
                 <div className="movie-meta">
                   <span className="vote-average">
                     ⭐ {movie.vote_average.toFixed(1)}
                   </span>
                   <span className="release-year">
-                    {new Date(movie.release_date).getFullYear()}
+                    {new Date(movie.release_date).getFullYear() || ""}
                   </span>
                 </div>
               </div>
