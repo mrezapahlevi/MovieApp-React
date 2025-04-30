@@ -5,7 +5,9 @@ import "./CardList.css";
 import { IoMdArrowForward } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 
-function CardList({ children, title, dropdownTemplate }) {
+function CardList({ children, itemConfig, headerConfig }) {
+  const { dropdownTemplate, title, titleTop } = headerConfig;
+  const { hasEmptySpace, lastItemTemplate } = itemConfig;
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
@@ -120,12 +122,15 @@ function CardList({ children, title, dropdownTemplate }) {
       titleTopRef.current.style.transform = `scale(${opacity})`;
     }
   };
+
+  const titleElement = typeof title === "function" ? title(titleRef) : title;
   return (
     <>
       <div className="card-header">
-        <p className="header-title" ref={titleTopRef}>
+        {/* <p className="header-title" ref={titleTopRef}>
           {title}
-        </p>
+        </p> */}
+        {titleTop && titleTop(titleTopRef)}
         {dropdownTemplate && dropdownTemplate()}
       </div>
       <div
@@ -133,11 +138,7 @@ function CardList({ children, title, dropdownTemplate }) {
         className="card-list"
         // style={{ height: `${height ? height + "px" : "350px"}` }}
       >
-        {title && (
-          <div ref={titleRef} id="title" className="title">
-            <p>{title.toUpperCase()}</p>
-          </div>
-        )}
+        {titleElement}
         <div
           className={`scroll-container`}
           ref={scrollRef}
@@ -153,11 +154,10 @@ function CardList({ children, title, dropdownTemplate }) {
           style={{ cursor: `${isDragging ? "grabbing" : "grab"}` }}
         >
           <div className="scroll-content">
+            {hasEmptySpace && <div className="movie-card"></div>}
+
             {children}
-            <div className="scroll-view" onClick={() => navigate("/movie")}>
-              <IoMdArrowForward size={25} />
-              <p>View All</p>
-            </div>
+            <div className="scroll-view">{lastItemTemplate()}</div>
           </div>
         </div>
       </div>

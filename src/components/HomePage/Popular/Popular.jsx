@@ -4,6 +4,8 @@ import "./Popular.css";
 import CardList from "../../CardList/CardList";
 import { getPopulars } from "../../../api/movieApi";
 import Dropdown from "../../Dropdown/Dropdown";
+import { IoMdArrowForward } from "react-icons/io";
+import useIntersectionObserver from "../../../hooks/useIntersectionObserver";
 const Popular = () => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -421,11 +423,42 @@ const Popular = () => {
     );
   };
 
+  const titleTemplate = (titleRef) => {
+    return (
+      <div ref={titleRef} className="title">
+        <p>{`Popular On ${selectedValueDropdown.label}`}</p>
+      </div>
+    );
+  };
+  const titleTopTemplate = (titleRef) => {
+    return (
+      <div ref={titleRef} className="header-title">
+        <p>{`Popular On ${selectedValueDropdown.label}`}</p>
+      </div>
+    );
+  };
+
+  const lastItemTemplate = () => {
+    return (
+      <div className="view-all" onClick={() => navigate("/movie")}>
+        <IoMdArrowForward size={25} />
+        <p>View All</p>
+      </div>
+    );
+  };
+
   return (
     <div id="popular">
       <CardList
-        title={`Popular On ${selectedValueDropdown.label}`}
-        dropdownTemplate={dropdownTemplate}
+        itemConfig={{
+          hasEmptySpace: true,
+          lastItemTemplate: lastItemTemplate,
+        }}
+        headerConfig={{
+          dropdownTemplate: dropdownTemplate,
+          title: titleTemplate,
+          titleTop: titleTopTemplate,
+        }}
       >
         <PopularList movies={movies} />
       </CardList>
@@ -436,43 +469,49 @@ const Popular = () => {
 export default Popular;
 
 const PopularList = ({ movies }) => {
-  const navigate = useNavigate();
+  const [intersectingElements, setObserverRef] = useIntersectionObserver({});
 
   return (
     <>
-      <div className="movie-card"></div>
-      {movies?.map((movie) => (
-        <Link
-          to={`/movie/detail/${movie.id}`}
-          key={movie.id}
-          className="movie-card"
-          draggable={false}
-          // onClick={() => navigate(`/movie/detail/${movie.id}`)}
-        >
-          <div className="movie-poster">
-            <img
-              src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-              alt={movie.title}
-              draggable={false}
-            />
-            <div className="movie-overlay">
-              <div className="movie-info">
-                <h3 className="movie-title">
-                  {movie.title || movie.original_name}
-                </h3>
-                <div className="movie-meta">
-                  <span className="vote-average">
-                    ⭐ {movie.vote_average.toFixed(1)}
-                  </span>
-                  <span className="release-year">
-                    {new Date(movie.release_date).getFullYear() || ""}
-                  </span>
+      {movies?.map((movie, index) => {
+        const popularId = `popular-item-${movie.id}`;
+        return (
+          <Link
+            id={popularId}
+            ref={setObserverRef(index)}
+            to={`/movie/detail/${movie.id}`}
+            key={movie.id}
+            className={`movie-card ${
+              intersectingElements[popularId] ? "active" : ""
+            }`}
+            draggable={false}
+            // onClick={() => navigate(`/movie/detail/${movie.id}`)}
+          >
+            <div className="movie-poster">
+              <img
+                src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                alt={movie.title}
+                draggable={false}
+              />
+              <div className="movie-overlay">
+                <div className="movie-info">
+                  <h3 className="movie-title">
+                    {movie.title || movie.original_name}
+                  </h3>
+                  <div className="movie-meta">
+                    <span className="vote-average">
+                      ⭐ {movie.vote_average.toFixed(1)}
+                    </span>
+                    <span className="release-year">
+                      {new Date(movie.release_date).getFullYear() || ""}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </Link>
-      ))}
+          </Link>
+        );
+      })}
     </>
   );
 };

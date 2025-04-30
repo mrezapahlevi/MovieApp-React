@@ -14,7 +14,7 @@ const useIntersectionObserver = (options = {}) => {
           }));
         });
       },
-      { threshold: 0.5, ...options }
+      { threshold: 0.3, ...options }
     );
 
     observerRef.current.forEach((element) => {
