@@ -5,7 +5,7 @@ import "./CardList.css";
 import { IoMdArrowForward } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 
-function CardList({ children, itemConfig, headerConfig }) {
+function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   const { dropdownTemplate, title, titleTop } = headerConfig;
   const { hasEmptySpace, lastItemTemplate } = itemConfig;
   const [isDragging, setIsDragging] = useState(false);
@@ -157,7 +157,9 @@ function CardList({ children, itemConfig, headerConfig }) {
             {hasEmptySpace && <div className="movie-card"></div>}
 
             {children}
-            <div className="scroll-view">{lastItemTemplate()}</div>
+            <div className="scroll-view">
+              {lastItemTemplate && lastItemTemplate()}
+            </div>
           </div>
         </div>
       </div>

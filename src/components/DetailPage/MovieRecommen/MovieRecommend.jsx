@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./MovieRecommend.css";
-import { getTrailers } from "../../../api/movieApi";
+import { getRecommendations, getTrailers } from "../../../api/movieApi";
 import { useNavigate } from "react-router-dom";
 
 const MovieRecommend = ({ params }) => {
@@ -380,7 +380,7 @@ const MovieRecommend = ({ params }) => {
   const getData = async () => {
     setLoading(true);
     try {
-      const result = await getTrailers({ type, id });
+      const result = await getRecommendations({ type, id });
       setRecommend(result);
       console.log("trailers", result);
     } catch (error) {
@@ -391,8 +391,8 @@ const MovieRecommend = ({ params }) => {
   };
 
   useEffect(() => {
-    setRecommend(mockRecommend);
-    // getData();
+    // setRecommend(mockRecommend);
+    getData();
   }, []);
 
   if (!recommend || recommend.results.length === 0) {
