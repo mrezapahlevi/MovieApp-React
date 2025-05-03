@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { getNowPlaying } from "../../../api/movieApi";
-import { Pagination } from "swiper/modules";
+import { Controller, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { BACKDROP_URL } from "../../../api/baseApi";
 import "./style.css";
@@ -11,6 +11,23 @@ function NowPlaying() {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const mainSwiperRef = useRef(null);
+  const navSwiperRef = useRef(null);
+  const interleaveOffset = 0.5;
+
+  // Handle controller after both swipers are initialized
+  useEffect(() => {
+    if (
+      mainSwiperRef.current &&
+      navSwiperRef.current &&
+      mainSwiperRef.current.controller &&
+      navSwiperRef.current.controller
+    ) {
+      mainSwiperRef.current.controller.control = navSwiperRef.current;
+      navSwiperRef.current.controller.control = mainSwiperRef.current;
+    }
+  }, []);
 
   const getData = async () => {
     try {
@@ -30,7 +47,37 @@ function NowPlaying() {
   }, []);
   return (
     <div id="now_playing" className="fade_in now_playing">
-      <Swiper className="mySwiper" pagination={true} modules={[Pagination]}>
+      <Swiper
+        className="swiper-container"
+        pagination={true}
+        modules={[Pagination, Controller]}
+        onSlideChangeTransitionEnd={(swiper) => {}}
+        onProgress={(swiper) => {
+          swiper.slides.forEach((slide) => {
+            const slideProgress = slide.progress;
+            const innerOffset = swiper.width * interleaveOffset;
+            const innerTranslate = slideProgress * innerOffset;
+            const bg = slide.querySelector(".slide-bgimg");
+            if (bg) bg.style.transform = `translateX(${innerTranslate}px)`;
+          });
+        }}
+        onTouchStart={(swiper) => {
+          swiper.slides.forEach((slide) => {
+            slide.style.transition = "";
+          });
+        }}
+        onSetTransition={(swiper, speed) => {
+          swiper.slides.forEach((slide) => {
+            slide.style.transition = `${speed}ms`;
+            const bg = slide.querySelector(".slide-bgimg");
+            if (bg) bg.style.transition = `${speed}ms`;
+          });
+        }}
+        watchSlidesProgress
+        grabCursor
+        loopAdditionalSlides={10}
+        onSwiper={(swiper) => (mainSwiperRef.current = swiper)}
+      >
         {data?.map((movie, index) => {
           const {
             id,
@@ -42,9 +89,18 @@ function NowPlaying() {
           } = movie;
           return (
             <SwiperSlide key={id}>
-              <div className="movie_card">
-                <img src={BACKDROP_URL + backdrop_path} alt={title} />
-              </div>
+              <figure
+                className="slide-bgimg"
+                style={{
+                  backgroundImage: `url(${BACKDROP_URL}${backdrop_path})`,
+                }}
+              >
+                <img
+                  src={`${BACKDROP_URL}${backdrop_path}`}
+                  alt={title}
+                  className="entity-img"
+                />
+              </figure>
               <div className="movie_info_container">
                 <div className="movie_info">
                   <Link
