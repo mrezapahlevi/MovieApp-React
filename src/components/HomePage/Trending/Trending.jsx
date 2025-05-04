@@ -61,8 +61,8 @@ function Trending() {
         </div>
       </div>
       <Swiper
-        slidesPerView={2}
-        spaceBetween={90}
+        slidesPerView={1}
+        spaceBetween={20}
         pagination={{
           clickable: true,
         }}
@@ -73,10 +73,13 @@ function Trending() {
         }}
         breakpoints={{
           640: {
-            slidesPerView: 4, // Untuk layar > 640px, tampilkan 2 slides
+            slidesPerView: 2, // Untuk layar > 640px, tampilkan 2 slides
           },
           768: {
-            slidesPerView: 3, // Untuk layar > 768px, tampilkan 3 slides
+            slidesPerView: 2, // Untuk layar > 768px, tampilkan 3 slides
+          },
+          1024: {
+            slidesPerView: 4, // Untuk layar > 1024px, tampilkan 4 slides
           },
         }}
       >

@@ -6,9 +6,11 @@ import { getPopulars } from "../../../api/movieApi";
 import Dropdown from "../../Dropdown/Dropdown";
 import { IoMdArrowForward } from "react-icons/io";
 import useIntersectionObserver from "../../../hooks/useIntersectionObserver";
+import useDeviceType from "../../../hooks/useDeviceType";
 const Popular = () => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const isMobile = useDeviceType();
   const [selectedValueDropdown, setSelectedValueDropdown] = useState({
     value: "movie",
     label: "Movies",
@@ -390,28 +392,6 @@ const Popular = () => {
     getData();
     // setMovies(mockPopular.results);
   }, [selectedValueDropdown]);
-
-  const scrollLeft = () => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({
-        left: -window.innerWidth * 0.8,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  const scrollRight = () => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({
-        left: window.innerWidth * 0.8,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  //   if (loading) {
-  //     return <div className="loading">Loading popular movies...</div>;
-  //   }
 
   const dropdownTemplate = () => {
     return (

@@ -5,7 +5,7 @@
   border-radius: 1rem; /* rounded-2xl (1rem is approximately 16px) */
 }
 #movie_card .movie_card_img {
-  width: 400px; /* w-full */
+  width: 200px; /* w-full */
   height: 100%; /* h-[220px] */
   object-fit: cover; /* object-cover */
   object-position: center; /* object-center */
@@ -39,24 +39,12 @@
 @media (min-width: 768px) {
   #movie_card .movie_card_img {
     /* height: 250px; md:h-[250px] */
+    width: 300px;
   }
 }
 
 @media (min-width: 1024px) {
   #movie_card .movie_card_img {
-    /* height: 300px; lg:h-[300px] */
-  }
-}
-
-/* Responsive adjustments */
-@media (min-width: 768px) {
-  #movie_card .movie_card {
-    /* height: 250px; md:h-[250px] */
-  }
-}
-
-@media (min-width: 1024px) {
-  #movie_card .movie_card {
-    /* height: 300px; */
+    width: 300px;
   }
 }

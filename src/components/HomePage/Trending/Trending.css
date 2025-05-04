@@ -1,5 +1,7 @@
 #trending .trending {
   display: flex;
+  flex-direction: column;
+  gap: 20px;
   justify-content: space-between;
   margin: 2rem 0;
 
@@ -13,7 +15,8 @@
 
 #trending .trending .trending-header {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 1rem;
   align-items: center;
 }
@@ -32,11 +35,22 @@
   display: flex;
   flex-direction: column;
   width: 155px;
+  padding-bottom: 40px;
+}
+
+@media (min-width: 480px) {
+  #trending .trending .trending-header {
+    flex-direction: row;
+  }
 }
 
 @media (min-width: 768px) {
-  #trending .trending_card {
-    width: 170px;
+  #trending .trending {
+    display: flex;
+    flex-direction: row;
+  }
+  #trending .trending .trending-header {
+    flex-direction: row;
   }
 }
 

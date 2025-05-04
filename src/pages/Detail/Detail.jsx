@@ -102,7 +102,7 @@ const Detail = ({ movieId }) => {
   }, [type, id]);
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <div className="loading">Loading Detail...</div>;
   }
 
   // if (!movie) {

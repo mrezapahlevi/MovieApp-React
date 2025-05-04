@@ -3,7 +3,7 @@ import { getNowPlaying } from "../../../api/movieApi";
 import { Controller, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { BACKDROP_URL } from "../../../api/baseApi";
-import "./style.css";
+import "./NowPlaying.css";
 import { Link } from "react-router-dom";
 import Rate from "../../Rate/Rate";
 import useIntersectionObserver from "../../../hooks/useIntersectionObserver";
@@ -56,8 +56,10 @@ function NowPlaying() {
           swiper.slides.forEach((slide) => {
             const slideProgress = slide.progress;
             const innerOffset = swiper.width * interleaveOffset;
+            console.log(swiper);
             const innerTranslate = slideProgress * innerOffset;
             const bg = slide.querySelector(".slide-bgimg");
+
             if (bg) bg.style.transform = `translateX(${innerTranslate}px)`;
           });
         }}
