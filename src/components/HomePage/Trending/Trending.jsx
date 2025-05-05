@@ -4,8 +4,10 @@ import "./Trending.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { getTrending } from "../../../api/movieApi";
-import MovieCard from "../../MovieCard/MovieCard";
 import Dropdown from "../../Dropdown/Dropdown";
+import { BACKDROP_URL } from "../../../api/baseApi";
+import Rate from "../../Rate/Rate";
+import { Link } from "react-router-dom";
 
 function Trending() {
   const [data, setData] = useState([]);
@@ -50,7 +52,7 @@ function Trending() {
   return (
     <div id="trending">
       <div id className="trending">
-        <h3>🔥 Trending</h3>
+        <h3>Trending</h3>
         <div className="trending-header">
           <Dropdown items={itemsDropdown} onSelect={setdropdownActive} />
           <Toggle
@@ -86,7 +88,7 @@ function Trending() {
         {data?.map((movie, index) => (
           <SwiperSlide key={index}>
             <div className="trending_card">
-              <MovieCard movie={movie} />
+              <TrendingItem movie={movie} />
             </div>
           </SwiperSlide>
         ))}
@@ -94,5 +96,26 @@ function Trending() {
     </div>
   );
 }
+
+const TrendingItem = ({ movie }) => {
+  return (
+    <div id="movie_card">
+      <Link className="movie_card" to={`/movie/detail/${movie.id}`}>
+        <img
+          src={`${BACKDROP_URL}${movie.backdrop_path}`}
+          alt={movie.title}
+          className="movie_card_img"
+        />
+        <div className="movie_info_container">
+          <div className="movie_info">
+            <h2>{movie.title || movie.original_name}</h2>
+            <Rate value={movie.vote_average} />
+            {/* <p>{movie.overview}</p> */}
+          </div>
+        </div>
+      </Link>
+    </div>
+  );
+};
 
 export default Trending;

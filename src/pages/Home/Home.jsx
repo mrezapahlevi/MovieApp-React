@@ -1,5 +1,5 @@
 import React from "react";
-import Layout from "../../components/Layout";
+import Layout from "../../components/Layout/Layout";
 import Popular from "../../components/HomePage/Popular/Popular";
 import Trending from "../../components/HomePage/Trending/Trending";
 import Upcoming from "../../components/HomePage/Upcoming/Upcoming";

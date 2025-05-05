@@ -117,7 +117,9 @@
 
 @media (min-width: 768px) {
   #now_playing .movie_info {
-    padding-left: 10px;
+    /* padding-left: 10px; */
+
+    width: 90%;
     padding-bottom: 0;
     justify-content: center;
   }
