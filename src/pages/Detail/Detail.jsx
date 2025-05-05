@@ -5,7 +5,6 @@ import { getDetail } from "../../api/movieApi";
 import MovieCredits from "../../components/DetailPage/MovieCredits/MovieCredits";
 import MovieVideos from "../../components/DetailPage/MovieVideos/MovieVideos";
 import MovieRecommend from "../../components/DetailPage/MovieRecommen/MovieRecommend";
-import Layout from "../../components/Layout/Layout";
 
 const Detail = ({ movieId }) => {
   const { type, id } = useParams();
@@ -103,7 +102,7 @@ const Detail = ({ movieId }) => {
   }, [type, id]);
 
   if (loading) {
-    return <div className="loading">Loading Detail...</div>;
+    return <div className="loading">Loading...</div>;
   }
 
   // if (!movie) {
@@ -129,157 +128,149 @@ const Detail = ({ movieId }) => {
   };
 
   return (
-    <Layout title={movie.title}>
-      <div id="movie_detail" className="movie-detail-container">
-        {/* Hero Section dengan backdrop */}
-        <div
-          className="movie-hero"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.9)), url(https://image.tmdb.org/t/p/original${movie.backdrop_path})`,
-          }}
-        >
-          <div id="movie_hero_content" className="movie-hero-content">
-            <div className="movie-poster">
-              <img
-                src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                alt={movie.title}
-              />
+    <div id="movie_detail" className="movie-detail-container">
+      {/* Hero Section dengan backdrop */}
+      <div
+        className="movie-hero"
+        style={{
+          backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.9)), url(https://image.tmdb.org/t/p/original${movie.backdrop_path})`,
+        }}
+      >
+        <div id="movie_hero_content" className="movie-hero-content">
+          <div className="movie-poster">
+            <img
+              src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+              alt={movie.title}
+            />
+          </div>
+
+          <div className="movie-info">
+            <h1 className="movie-title">
+              {movie.title}
+              {movie.adult && <span className="age-rating">18+</span>}
+            </h1>
+
+            <div className="movie-meta">
+              <span className="release-year">
+                {new Date(movie.release_date).getFullYear()}
+              </span>
+              <span className="runtime">{formatRuntime(movie.runtime)}</span>
+              <span className="vote-average">
+                ⭐ {movie.vote_average.toFixed(1)} (
+                {movie.vote_count.toLocaleString()} votes)
+              </span>
             </div>
 
-            <div className="movie-info">
-              <h1 className="movie-title">
-                {movie.title}
-                {movie.adult && <span className="age-rating">18+</span>}
-              </h1>
-
-              <div className="movie-meta">
-                <span className="release-year">
-                  {new Date(movie.release_date).getFullYear()}
-                </span>
-                <span className="runtime">{formatRuntime(movie.runtime)}</span>
-                <span className="vote-average">
-                  ⭐ {movie.vote_average.toFixed(1)} (
-                  {movie.vote_count.toLocaleString()} votes)
-                </span>
-              </div>
-
-              {/* <div className="movie-actions">
+            {/* <div className="movie-actions">
               <button className="play-button">▶ Play</button>
               <button className="secondary-button">+ My List</button>
             </div> */}
 
-              <div
-                className={`movie-overview ${
-                  showFullOverview ? "expanded" : ""
-                }`}
-              >
-                <p>{movie.overview}</p>
-                {movie.overview.length > 300 && (
-                  <button onClick={toggleOverview} className="toggle-overview">
-                    {showFullOverview ? "Show Less" : "Read More"}
-                  </button>
+            <div
+              className={`movie-overview ${showFullOverview ? "expanded" : ""}`}
+            >
+              <p>{movie.overview}</p>
+              {movie.overview.length > 300 && (
+                <button onClick={toggleOverview} className="toggle-overview">
+                  {showFullOverview ? "Show Less" : "Read More"}
+                </button>
+              )}
+            </div>
+
+            <div className="movie-tagline">{movie.tagline}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Detail Section */}
+      <div className="movie-detail-section">
+        <div className="detail-column">
+          <h3>Details</h3>
+          <div className="detail-item">
+            <span className="detail-label">Original Title:</span>
+            <span>{movie.original_title}</span>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">Status:</span>
+            <span>{movie.status}</span>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">Release Date:</span>
+            <span>{new Date(movie.release_date).toLocaleDateString()}</span>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">Budget:</span>
+            <span>{formatCurrency(movie.budget)}</span>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">Revenue:</span>
+            <span>{formatCurrency(movie.revenue)}</span>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">Homepage:</span>
+            <a href={movie.homepage} target="_blank" rel="noopener noreferrer">
+              {movie.homepage}
+            </a>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">IMDb ID:</span>
+            <a
+              href={`https://www.imdb.com/title/${movie.imdb_id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {movie.imdb_id}
+            </a>
+          </div>
+        </div>
+
+        <div className="detail-column">
+          <h3>Genres</h3>
+          <div className="genres-list">
+            {movie.genres.map((genre) => (
+              <span key={genre.id} className="genre-tag">
+                {genre.name}
+              </span>
+            ))}
+          </div>
+
+          <h3>Production Companies</h3>
+          <div className="companies-list">
+            {movie.production_companies.map((company) => (
+              <div key={company.id} className="company-item">
+                {company.logo_path ? (
+                  <img
+                    src={`https://image.tmdb.org/t/p/w200${company.logo_path}`}
+                    alt={company.name}
+                    className="company-logo"
+                  />
+                ) : (
+                  <span>{company.name}</span>
                 )}
               </div>
+            ))}
+          </div>
 
-              <div className="movie-tagline">{movie.tagline}</div>
-            </div>
+          <h3>Spoken Languages</h3>
+          <div className="languages-list">
+            {movie.spoken_languages.map((lang) => (
+              <span key={lang.iso_639_1} className="language-tag">
+                {lang.english_name}
+              </span>
+            ))}
           </div>
         </div>
-
-        {/* Detail Section */}
-        <div className="movie-detail-section">
-          <div className="detail-column">
-            <h3>Details</h3>
-            <div className="detail-item">
-              <span className="detail-label">Original Title:</span>
-              <span>{movie.original_title}</span>
-            </div>
-            <div className="detail-item">
-              <span className="detail-label">Status:</span>
-              <span>{movie.status}</span>
-            </div>
-            <div className="detail-item">
-              <span className="detail-label">Release Date:</span>
-              <span>{new Date(movie.release_date).toLocaleDateString()}</span>
-            </div>
-            <div className="detail-item">
-              <span className="detail-label">Budget:</span>
-              <span>{formatCurrency(movie.budget)}</span>
-            </div>
-            <div className="detail-item">
-              <span className="detail-label">Revenue:</span>
-              <span>{formatCurrency(movie.revenue)}</span>
-            </div>
-            <div className="detail-item">
-              <span className="detail-label">Homepage:</span>
-              <a
-                href={movie.homepage}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {movie.homepage}
-              </a>
-            </div>
-            <div className="detail-item">
-              <span className="detail-label">IMDb ID:</span>
-              <a
-                href={`https://www.imdb.com/title/${movie.imdb_id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {movie.imdb_id}
-              </a>
-            </div>
-          </div>
-
-          <div className="detail-column">
-            <h3>Genres</h3>
-            <div className="genres-list">
-              {movie.genres.map((genre) => (
-                <span key={genre.id} className="genre-tag">
-                  {genre.name}
-                </span>
-              ))}
-            </div>
-
-            <h3>Production Companies</h3>
-            <div className="companies-list">
-              {movie.production_companies.map((company) => (
-                <div key={company.id} className="company-item">
-                  {company.logo_path ? (
-                    <img
-                      src={`https://image.tmdb.org/t/p/w200${company.logo_path}`}
-                      alt={company.name}
-                      className="company-logo"
-                    />
-                  ) : (
-                    <span>{company.name}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <h3>Spoken Languages</h3>
-            <div className="languages-list">
-              {movie.spoken_languages.map((lang) => (
-                <span key={lang.iso_639_1} className="language-tag">
-                  {lang.english_name}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Credits */}
-        <MovieCredits params={{ type, id }} />
-
-        {/* Trailers */}
-        <MovieVideos params={{ type, id }} />
-
-        {/* Recommendations */}
-        <MovieRecommend params={{ type, id }} />
       </div>
-    </Layout>
+
+      {/* Credits */}
+      <MovieCredits params={{ type, id }} />
+
+      {/* Trailers */}
+      <MovieVideos params={{ type, id }} />
+
+      {/* Recommendations */}
+      <MovieRecommend params={{ type, id }} />
+    </div>
   );
 };
 

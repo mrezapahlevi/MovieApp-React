@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import "./CardList.css";
 import { IoMdArrowForward } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
-import useDeviceType from "../../hooks/useDeviceType";
 
 function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   const { dropdownTemplate, title, titleTop } = headerConfig;
@@ -13,7 +12,6 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
   const scrollRef = useRef(null);
-  const isMobile = useDeviceType();
   const titleRef = useRef(null);
   const titleTopRef = useRef(null);
   const navigate = useNavigate();
@@ -107,22 +105,13 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
     setIsDragging(false);
   };
 
-  useEffect(() => {
-    if (titleTopRef.current) {
-      if (isMobile) {
-        titleTopRef.current.style.transform = `scale(1)`;
-        titleTopRef.current.style.transform = `translateY(0)`;
-      }
-    }
-  }, [isMobile]);
-
   const handleScroll = () => {
     const scrollPosition = scrollRef.current.scrollLeft;
     if (window.innerWidth <= 600) {
       return; // Fungsi berhenti jika lebar layar <= 600px
     }
     // const title = document.getElementById("title");
-    if (titleRef.current && titleTopRef.current && !isMobile) {
+    if (titleRef.current) {
       //   const opacity = Math.max(0, 1 - scrollPosition / 200);
       //   title.style.opacity = opacity;
 
@@ -149,7 +138,7 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
         className="card-list"
         // style={{ height: `${height ? height + "px" : "350px"}` }}
       >
-        {!isMobile && titleElement && titleElement}
+        {titleElement}
         <div
           className={`scroll-container`}
           ref={scrollRef}
@@ -165,7 +154,7 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
           style={{ cursor: `${isDragging ? "grabbing" : "grab"}` }}
         >
           <div className="scroll-content">
-            {hasEmptySpace && !isMobile && <div className="movie-card"></div>}
+            {hasEmptySpace && <div className="movie-card"></div>}
 
             {children}
             <div className="scroll-view">

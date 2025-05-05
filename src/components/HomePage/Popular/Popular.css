@@ -47,7 +47,7 @@
 
 #popular .movie-card {
   flex: 0 0 auto;
-  width: 150px;
+  width: 200px;
   transition: transform 0.3s ease;
   cursor: pointer;
   position: relative;
@@ -143,10 +143,4 @@
 #popular .view-all:hover {
   color: var(--primary-color);
   transform: scale(1.05);
-}
-
-@media (min-width: 768px) {
-  #popular .movie-card {
-    width: 200px;
-  }
 }

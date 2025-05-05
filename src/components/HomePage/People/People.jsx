@@ -255,6 +255,29 @@ function People() {
     <section className="trending-people-section">
       <div className="section-header">
         <h2 className="section-title">Trending People</h2>
+        <div className="pagination">
+          <button
+            onClick={handlePrevPage}
+            disabled={currentPage === 1}
+            className="pagination-button"
+          >
+            <svg viewBox="0 0 24 24" fill="white">
+              <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" />
+            </svg>
+          </button>
+          <span className="page-info">
+            Page {currentPage} of {totalPages}
+          </span>
+          <button
+            onClick={handleNextPage}
+            disabled={currentPage === totalPages}
+            className="pagination-button"
+          >
+            <svg viewBox="0 0 24 24" fill="white">
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* <div className="people-grid">
@@ -306,6 +329,16 @@ const PeopleItems = ({ people }) => {
           <div className="person-info">
             <h3 className="person-name">{person.name}</h3>
             <p className="person-department">{person.known_for_department}</p>
+            <div className="known-for">
+              <p className="known-for-title">Known For:</p>
+              <div className="known-for-items">
+                {/* {person.known_for_department.slice(0, 3).map((item) => (
+                    <span key={item.id} className="known-for-item">
+                      {item.title || item.name}
+                    </span>
+                  ))} */}
+              </div>
+            </div>
             <div className="popularity">
               <svg viewBox="0 0 24 24" fill="#e50914">
                 <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z" />
