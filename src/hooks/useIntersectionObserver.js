@@ -8,10 +8,14 @@ const useIntersectionObserver = (options = {}) => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setIntersectingElements((prev) => ({
-            ...prev,
-            [entry.target.id]: entry.isIntersecting,
-          }));
+          // setIntersectingElements((prev) => ({
+          //   ...prev,
+          //   [entry.target.id]: entry.isIntersecting,
+          // }));
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
         });
       },
       { threshold: 0.3, ...options }

@@ -1,5 +1,5 @@
 import React from "react";
-import "./style.css";
+import "./Toggle.css";
 
 function Toggle({ toggles, toggleActive, handleChangeTonggle }) {
   return (

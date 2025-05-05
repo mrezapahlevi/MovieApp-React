@@ -1,13 +1,17 @@
 import api from "./baseApi";
 
-export const getNowPlaying = async () => {
-  const response = await api().get("/movie/now_playing");
+export const getNowPlaying = async (params = {}) => {
+  const { pages } = params;
+  let url = `/movie/now_playing`;
+  if (pages) url += `?page=${pages}`;
+  const response = await api().get(url);
   return response.data;
 };
 
 export const getTrending = async (params) => {
   const { type, time } = params;
-  const response = await api().get(`/trending/${type}/${time}`);
+  const url = `/trending/${type}/${time}`;
+  const response = await api().get(url);
   return response.data;
 };
 

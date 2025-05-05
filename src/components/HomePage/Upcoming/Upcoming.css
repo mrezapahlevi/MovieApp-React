@@ -1,7 +1,6 @@
 #upcoming {
   padding: 2rem 0;
   color: white;
-  /* font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; */
   width: 90%;
   max-width: 1400px;
   margin: 0 auto;
@@ -47,7 +46,7 @@
 
 #upcoming .movie-card {
   flex: 0 0 auto;
-  width: 200px;
+  width: 150px;
   transition: transform 0.3s ease;
   cursor: pointer;
   position: relative;
@@ -143,4 +142,10 @@
 #upcoming .view-all:hover {
   color: var(--primary-color);
   transform: scale(1.05);
+}
+
+@media (min-width: 768px) {
+  #upcoming .movie-card {
+    width: 200px;
+  }
 }

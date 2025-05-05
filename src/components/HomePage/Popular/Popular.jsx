@@ -14,7 +14,6 @@ const Popular = () => {
     label: "Movies",
   });
 
-  const sliderRef = useRef(null);
   const navigate = useNavigate();
 
   const mockPopular = {
@@ -391,27 +390,9 @@ const Popular = () => {
     // setMovies(mockPopular.results);
   }, [selectedValueDropdown]);
 
-  const scrollLeft = () => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({
-        left: -window.innerWidth * 0.8,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  const scrollRight = () => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({
-        left: window.innerWidth * 0.8,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  //   if (loading) {
-  //     return <div className="loading">Loading popular movies...</div>;
-  //   }
+  if (loading) {
+    return <div className="loading">Loading popular movies</div>;
+  }
 
   const dropdownTemplate = () => {
     return (

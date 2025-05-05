@@ -6,7 +6,6 @@ import { BACKDROP_URL } from "../../../api/baseApi";
 import "./NowPlaying.css";
 import { Link } from "react-router-dom";
 import Rate from "../../Rate/Rate";
-import useIntersectionObserver from "../../../hooks/useIntersectionObserver";
 function NowPlaying() {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -115,9 +114,7 @@ function NowPlaying() {
                     <Rate value={vote_average / 2} />
                   </div>
                   <div className="movie_overview">{overview}</div>
-                  <button className="movie_button">
-                    Lihat Selengkapnya test
-                  </button>
+                  <button className="movie_button">Lihat Selengkapnya</button>
                 </div>
               </div>
             </SwiperSlide>

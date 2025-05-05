@@ -60,7 +60,7 @@ function Navbar() {
               )} */}
             </div>
 
-            <div className="menu-item" onClick={() => navigate("/movies")}>
+            <div className="menu-item" onClick={() => navigate("/movies/1")}>
               <span>Movies</span>
             </div>
 

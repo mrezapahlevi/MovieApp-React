@@ -1,7 +1,6 @@
 .custom-dropdown {
   position: relative;
   width: 200px;
-  font-family: "Helvetica Neue", sans-serif;
   color: white;
   z-index: 101;
 }

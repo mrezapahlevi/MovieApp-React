@@ -10,7 +10,6 @@ const Upcoming = () => {
   const [upcoming, setUpcoming] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const sliderRef = useRef(null);
   const navigate = useNavigate();
 
   const mockComing = {
@@ -380,9 +379,9 @@ const Upcoming = () => {
     // setUpcoming(mockComing.results);
   }, []);
 
-  //   if (loading) {
-  //     return <div className="loading">Loading popular movies...</div>;
-  //   }
+  if (loading) {
+    return <div className="loading">Loading popular movies...</div>;
+  }
 
   const titleTemplate = (titleRef) => {
     return (
