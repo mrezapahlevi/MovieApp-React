@@ -115,7 +115,9 @@ function NowPlaying() {
                     <Rate value={vote_average / 2} />
                   </div>
                   <div className="movie_overview">{overview}</div>
-                  <button className="movie_button">Lihat Selengkapnya</button>
+                  <button className="movie_button">
+                    Lihat Selengkapnya test
+                  </button>
                 </div>
               </div>
             </SwiperSlide>
