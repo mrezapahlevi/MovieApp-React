@@ -68,8 +68,9 @@
   border: 1px solid #333;
   min-width: 200px;
   padding: 10px 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
+  /* grid-template-columns: repeat(2, 1fr); */
   gap: 5px;
 }
 

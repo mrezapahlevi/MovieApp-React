@@ -382,7 +382,7 @@ const MovieRecommend = ({ params }) => {
     try {
       const result = await getRecommendations({ type, id });
       setRecommend(result);
-      console.log("trailers", result);
+      console.log("recommen", result);
     } catch (error) {
       console.log(error);
     } finally {
@@ -412,7 +412,7 @@ const MovieRecommend = ({ params }) => {
           <div
             key={movie.id}
             className="recommendation-card"
-            onClick={() => navigate(`/movie/detail/${movie.id}`)}
+            onClick={() => navigate(`/${movie.media_type}/detail/${movie.id}`)}
           >
             <div className="movie-poster">
               {movie.poster_path ? (

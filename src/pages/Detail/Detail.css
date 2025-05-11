@@ -152,11 +152,12 @@
 .detail-item {
   margin-bottom: 1rem;
   display: flex;
+  gap: 50px;
 }
 
 .detail-label {
   font-weight: bold;
-  min-width: 150px;
+  min-width: 200px;
   color: #d2d2d2;
 }
 
@@ -190,18 +191,295 @@
   border-radius: 4px;
 }
 
-.company-logo {
-  max-height: 40px;
-  max-width: 120px;
-  object-fit: contain;
-}
-
 .loading,
 .error {
   color: white;
   text-align: center;
   padding: 2rem;
   font-size: 1.5rem;
+}
+
+/* Main Content */
+.main-content {
+  width: 90%;
+  max-width: 1400px;
+  margin: 2rem auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.tab-button.active {
+  color: white;
+}
+
+.tab-button.active::after {
+  content: "";
+  position: absolute;
+  bottom: -0.6rem;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #e50914;
+}
+
+.tab-content {
+  padding: 1rem 0;
+}
+
+/* Overview Tab */
+.episode-card {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.episode-info {
+  flex: 1;
+}
+
+.episode-still {
+  width: 300px;
+  border-radius: 4px;
+}
+
+.air-date {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+}
+
+.episode-overview {
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+
+.episode-meta {
+  display: flex;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.next-episode {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* Seasons Tab */
+.seasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.season-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  transition: transform 0.2s;
+}
+
+.season-card:hover {
+  transform: scale(1.03);
+}
+
+.season-poster {
+  width: 100px;
+  height: 150px;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.season-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-placeholder svg {
+  width: 50%;
+  height: 50%;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.season-info {
+  padding: 1rem;
+  flex: 1;
+}
+
+.season-meta {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0.3rem 0;
+}
+
+.season-rating {
+  color: #e50914;
+  font-weight: bold;
+  margin: 0.3rem 0;
+}
+
+.season-overview {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-top: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Creators Tab */
+.creators-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.creator-card {
+  text-align: center;
+}
+
+.creator-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.creator-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-image svg {
+  width: 50%;
+  height: 50%;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.creator-name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Details Tab */
+
+.networks,
+.companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.network,
+.company {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.network-logo,
+.company-logo {
+  max-height: 30px;
+  max-width: 100px;
+  object-fit: contain;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.3rem;
+  border-radius: 4px;
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.genre {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+  }
+
+  .poster-container {
+    display: none;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .episode-card {
+    flex-direction: column;
+  }
+
+  .episode-still {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .meta-info {
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+
+  .tab-button {
+    flex-shrink: 0;
+  }
 }
 
 @media screen and (max-width: 768px) {

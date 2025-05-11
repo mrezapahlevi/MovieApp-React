@@ -53,7 +53,7 @@ const MovieCredits = ({ params }) => {
     try {
       const result = await getCredits({ type, id });
       setCredits(result);
-      console.log(result);
+      console.log("credits", result);
     } catch (error) {
       console.log(error);
     } finally {

@@ -2,15 +2,14 @@ import api from "./baseApi";
 
 export const getNowPlaying = async (params = {}) => {
   const { pages } = params;
-  let url = `/movie/now_playing`;
-  if (pages) url += `?page=${pages}`;
+  const url = `/movie/now_playing`;
   const response = await api().get(url);
   return response.data;
 };
 
-export const getTrending = async (params) => {
-  const { type, time } = params;
-  const url = `/trending/${type}/${time}`;
+export const getTrending = async (params = {}) => {
+  const { type, time, pages } = params;
+  const url = `/trending/${type}/${time}?page=${pages}`;
   const response = await api().get(url);
   return response.data;
 };
@@ -52,5 +51,19 @@ export const getUpcomings = async () => {
   // const { type } = params;
   // console.log(params);
   const response = await api().get(`/movie/upcoming`);
+  return response.data;
+};
+
+export const getGenres = async (params) => {
+  const { type } = params;
+  const response = await api().get(`/genre/${type}/list`);
+  return response.data;
+};
+
+export const getDiscover = async (params) => {
+  const { type, query } = params;
+  const response = await api().get(`/discover/${type}`, {
+    params: query,
+  });
   return response.data;
 };

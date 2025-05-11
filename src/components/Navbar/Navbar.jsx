@@ -6,6 +6,17 @@ function Navbar() {
   const [showDropdown, setShowDropdown] = useState(false);
   const navigate = useNavigate();
 
+  const genres = [
+    {
+      id: "movie",
+      name: "Movies",
+    },
+    {
+      id: "tv",
+      name: "TV Shows",
+    },
+  ];
+
   const handleScroll = () => {
     setIsScrolled(window.scrollY > 0);
   };
@@ -45,7 +56,7 @@ function Navbar() {
                 <path d="M7 10l5 5 5-5z" />
               </svg>
 
-              {/* {showDropdown && (
+              {showDropdown && (
                 <div className="dropdown-menu">
                   {genres.map((genre) => (
                     <div
@@ -57,14 +68,14 @@ function Navbar() {
                     </div>
                   ))}
                 </div>
-              )} */}
+              )}
             </div>
 
             <div className="menu-item" onClick={() => navigate("/movies/1")}>
               <span>Movies</span>
             </div>
 
-            <div className="menu-item" onClick={() => navigate("/tv-shows")}>
+            <div className="menu-item" onClick={() => navigate("/tv-series/1")}>
               <span>TV Shows</span>
             </div>
 

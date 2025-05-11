@@ -3,12 +3,16 @@ import { Route, Routes } from "react-router-dom";
 import Detail from "./pages/Detail/Detail";
 import Home from "./pages/Home/Home";
 import Movies from "./pages/Movies/Movies";
+import TvSeries from "./pages/TvSeries/TvSeries";
+import Genre from "./pages/Genre/Genre";
 function Router() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/movies/:page" element={<Movies />} />
+        <Route path="/tv-series/:page" element={<TvSeries />} />
+        <Route path="/genre/:type" element={<Genre />} />
         <Route path="/:type/detail/:id" element={<Detail />} />
       </Routes>
     </Suspense>
