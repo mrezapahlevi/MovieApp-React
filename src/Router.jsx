@@ -10,8 +10,8 @@ function Router() {
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/movies/:page" element={<Movies />} />
-        <Route path="/tv-series/:page" element={<TvSeries />} />
+        <Route path="/:type/:page" element={<Movies />} />
+        <Route path="/:type/:page/genre/:genre" element={<Movies />} />
         <Route path="/genre/:type" element={<Genre />} />
         <Route path="/:type/detail/:id" element={<Detail />} />
       </Routes>

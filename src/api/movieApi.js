@@ -8,8 +8,8 @@ export const getNowPlaying = async (params = {}) => {
 };
 
 export const getTrending = async (params = {}) => {
-  const { type, time, pages } = params;
-  const url = `/trending/${type}/${time}?page=${pages}`;
+  const { type, time } = params;
+  const url = `/trending/${type}/${time}`;
   const response = await api().get(url);
   return response.data;
 };

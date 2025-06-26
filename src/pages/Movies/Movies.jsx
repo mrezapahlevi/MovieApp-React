@@ -3,29 +3,39 @@ import "./Movies.css";
 import Layout from "../../components/Layout";
 import { getDiscover, getNowPlaying, getTrending } from "../../api/movieApi";
 import useIntersectionObserver from "../../hooks/useIntersectionObserver";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import MovieItems from "../../components/MovieItems";
 
 function Movies() {
-  const { page } = useParams();
+  const { type, page, genre } = useParams();
   const [movies, setMovies] = useState([]);
   const [currentPage, setCurrentPage] = useState(parseInt(page) || 1);
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [intersectingElements, setObserverRef] = useIntersectionObserver({});
-  const [query, setQuery] = useState({
+  const defaultQuery = {
     include_adult: true,
     include_video: false,
     language: "en-US",
-    page: 1,
     sort_by: "popularity.desc",
+  };
+  // const { data } = location.state || {};
+  const [query, setQuery] = useState({
+    ...defaultQuery,
+    page: currentPage,
+    // ...data,
+    with_genres: genre || null,
   });
   const navigate = useNavigate();
+
+  console.log("query", query);
 
   const getData = async () => {
     setLoading(true);
     try {
       const result = await getDiscover({
-        type: "movie",
+        type: type,
         query,
       });
       const sorted = result.results;
@@ -46,17 +56,23 @@ function Movies() {
     // setMovies(mockMovies.results);
     // setTotalPages(mockMovies.total_pages);
     getData();
-  }, [currentPage]);
+  }, [currentPage, type, query]);
 
   const handlePrevPage = () => {
     if (currentPage > 1) setCurrentPage(currentPage - 1);
-    navigate(`/movies/${currentPage - 1}`);
+    navigate(`/${type}/${currentPage - 1}`);
+    setQuery((prev) => ({ ...prev, page: currentPage - 1 }));
   };
 
   const handleNextPage = () => {
-    // if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    // navigate(`/${type}/${currentPage + 1}`);
     setCurrentPage(currentPage + 1);
-    navigate(`/movies/${currentPage + 1}`);
+    setQuery((prev) => ({ ...prev, page: currentPage + 1 }));
+    if (genre) {
+      navigate(`/${type}/${currentPage + 1}/genre/${genre}`);
+    } else {
+      navigate(`/${type}/${currentPage + 1}`);
+    }
   };
 
   return (
@@ -115,48 +131,5 @@ function Movies() {
     </Layout>
   );
 }
-
-const MovieItems = ({ movie }) => {
-  return (
-    <>
-      <div className="movie-poster">
-        {movie.poster_path ? (
-          <img
-            src={`https://image.tmdb.org/t/p/w300${movie.poster_path}`}
-            alt={movie.title}
-          />
-        ) : (
-          <div className="poster-placeholder">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M4 5a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2H4zm0 12h16V7H4v10z"
-                clipRule="evenodd"
-              />
-              <path d="M8 9a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H9a1 1 0 01-1-1V9z" />
-            </svg>
-          </div>
-        )}
-      </div>
-      <div className="movie-info">
-        <h3 className="movie-title">{movie.name}</h3>
-        <div className="movie-meta">
-          <span className="release-year">
-            {movie.first_air_date
-              ? new Date(movie.first_air_date).getFullYear()
-              : "N/A"}
-          </span>
-          <span className="vote-average">
-            ⭐ {movie.vote_average ? movie.vote_average.toFixed(1) : "N/A"}
-          </span>
-        </div>
-      </div>
-    </>
-  );
-};
 
 export default Movies;
