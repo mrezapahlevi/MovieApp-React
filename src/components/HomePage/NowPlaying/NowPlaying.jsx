@@ -79,7 +79,7 @@ function NowPlaying() {
         loopAdditionalSlides={10}
         onSwiper={(swiper) => (mainSwiperRef.current = swiper)}
       >
-        {data?.map((movie, index) => {
+        {data?.map((movie) => {
           const {
             id,
             title,

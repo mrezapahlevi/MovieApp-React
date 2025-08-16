@@ -21,7 +21,7 @@
 #movies .movies-list {
   margin-top: 2rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 1.5rem;
 }
 
@@ -112,19 +112,13 @@
   margin-top: 2rem;
 }
 
-@media (max-width: 768px) {
-  #movies .recommendations-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+@media screen and (min-width: 768px) {
+  #movies .movies-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1rem;
   }
 
   #movies .section-title {
     font-size: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  #movies .recommendations-grid {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 }

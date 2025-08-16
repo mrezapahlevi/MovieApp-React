@@ -7,10 +7,12 @@ export const getNowPlaying = async (params = {}) => {
   return response.data;
 };
 
-export const getTrending = async (params = {}) => {
+export const getTrending = async (params = {}, query = {}) => {
   const { type, time } = params;
   const url = `/trending/${type}/${time}`;
-  const response = await api().get(url);
+  const response = await api().get(url, {
+    params: query,
+  });
   return response.data;
 };
 
@@ -60,10 +62,18 @@ export const getGenres = async (params) => {
   return response.data;
 };
 
-export const getDiscover = async (params) => {
-  const { type, query } = params;
+export const getDiscover = async (params, query) => {
+  const { type } = params;
   const response = await api().get(`/discover/${type}`, {
     params: query,
+  });
+  return response.data;
+};
+export const getSearch = async (params, query) => {
+  const { type } = params;
+  console.log(query);
+  const response = await api().get(`/search/${type}`, {
+    params: { query: query },
   });
   return response.data;
 };

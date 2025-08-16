@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from "react";
 import "./Movies.css";
 import Layout from "../../components/Layout";
-import { getDiscover, getNowPlaying, getTrending } from "../../api/movieApi";
+import { getDiscover } from "../../api/movieApi";
 import useIntersectionObserver from "../../hooks/useIntersectionObserver";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { useSelector } from "react-redux";
-import MovieItems from "../../components/MovieItems";
+import { useNavigate, useParams } from "react-router-dom";
+import MovieItems from "../../components/MovieItems/MovieItems";
 
 function Movies() {
   const { type, page, genre } = useParams();
   const [movies, setMovies] = useState([]);
-  const [currentPage, setCurrentPage] = useState(parseInt(page) || 1);
+  const currentPage = parseInt(page) || 1;
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [intersectingElements, setObserverRef] = useIntersectionObserver({});
@@ -20,24 +19,28 @@ function Movies() {
     language: "en-US",
     sort_by: "popularity.desc",
   };
-  // const { data } = location.state || {};
   const [query, setQuery] = useState({
     ...defaultQuery,
-    page: currentPage,
-    // ...data,
-    with_genres: genre || null,
+    page: page,
+    with_genres: parseInt(genre) || null,
   });
   const navigate = useNavigate();
 
-  console.log("query", query);
-
   const getData = async () => {
+    let fetchType = "all";
+
+    if (type === "movie") fetchType = "movie";
+    else if (type === "tv") fetchType = "tv";
+    else fetchType = "all";
+
+    const params = {
+      type: fetchType,
+      time: "day",
+    };
     setLoading(true);
+    setMovies([]);
     try {
-      const result = await getDiscover({
-        type: type,
-        query,
-      });
+      const result = await getDiscover(params, query);
       const sorted = result.results;
       setMovies(sorted);
       setTotalPages(result.total_pages);
@@ -46,27 +49,22 @@ function Movies() {
       element.scrollIntoView({ behavior: "smooth" });
     } catch (error) {
       console.log(error);
-      // setError(error);
     } finally {
       setLoading(false);
     }
   };
-
   useEffect(() => {
-    // setMovies(mockMovies.results);
-    // setTotalPages(mockMovies.total_pages);
     getData();
-  }, [currentPage, type, query]);
+  }, [type, query, page]);
 
   const handlePrevPage = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
-    navigate(`/${type}/${currentPage - 1}`);
-    setQuery((prev) => ({ ...prev, page: currentPage - 1 }));
+    if (currentPage > 1) {
+      navigate(`/${type}/${currentPage - 1}`);
+      setQuery((prev) => ({ ...prev, page: currentPage - 1 }));
+    }
   };
 
   const handleNextPage = () => {
-    // navigate(`/${type}/${currentPage + 1}`);
-    setCurrentPage(currentPage + 1);
     setQuery((prev) => ({ ...prev, page: currentPage + 1 }));
     if (genre) {
       navigate(`/${type}/${currentPage + 1}/genre/${genre}`);
@@ -79,7 +77,7 @@ function Movies() {
     <Layout title={"Movies"}>
       <div id="movies" className="movies">
         <div className="movies-header">
-          <h2 className="movies-header-title">Movies List</h2>
+          <h2 className="movies-header-title">{type.toUpperCase()}</h2>
         </div>
         {loading && <div className="loading">Loading Movies...</div>}
 

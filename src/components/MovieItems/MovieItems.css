@@ -1,0 +1,33 @@
+.movie-info {
+  padding: 0 0.2rem;
+}
+
+.movie-img {
+  width: 100%;
+}
+
+.movie-img img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.movie-title {
+  font-size: 0.9rem;
+  margin: 0 0 0.3rem;
+  /* white-space: nowrap; */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.vote-average {
+  color: #e50914;
+  font-weight: bold;
+}

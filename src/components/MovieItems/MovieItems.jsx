@@ -1,9 +1,10 @@
 import React from "react";
+import "./MovieItems.css";
 
 function MovieItems({ movie }) {
   return (
     <>
-      <div className="movie-poster">
+      <div className="movie-img">
         {movie.poster_path ? (
           <img
             src={`https://image.tmdb.org/t/p/w300${movie.poster_path}`}

@@ -71,8 +71,8 @@ function Trending() {
         </div>
       </div>
       <Swiper
-        slidesPerView={1}
-        spaceBetween={20}
+        slidesPerView={3}
+        spaceBetween={250}
         pagination={{
           clickable: true,
         }}
@@ -80,17 +80,6 @@ function Trending() {
         className="mySwiper"
         style={{
           padding: "0 4rem",
-        }}
-        breakpoints={{
-          640: {
-            slidesPerView: 2, // Untuk layar > 640px, tampilkan 2 slides
-          },
-          768: {
-            slidesPerView: 2, // Untuk layar > 768px, tampilkan 3 slides
-          },
-          1024: {
-            slidesPerView: 4, // Untuk layar > 1024px, tampilkan 4 slides
-          },
         }}
       >
         {data?.map((movie, index) => (
@@ -107,7 +96,7 @@ function Trending() {
 
 const TrendingItem = ({ movie }) => {
   return (
-    <div id="movie_card">
+    <div id="trending_card">
       <Link className="movie_card" to={`/movie/detail/${movie.id}`}>
         <img
           src={`${BACKDROP_URL}${movie.backdrop_path}`}

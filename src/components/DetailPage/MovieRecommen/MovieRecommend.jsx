@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./MovieRecommend.css";
 import { getRecommendations, getTrailers } from "../../../api/movieApi";
 import { useNavigate } from "react-router-dom";
-import MovieItems from "../../MovieItems";
+import MovieItems from "../../MovieItems/MovieItems";
 
 const MovieRecommend = ({ params }) => {
   const { type, id } = params;
