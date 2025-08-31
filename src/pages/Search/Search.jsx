@@ -5,6 +5,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { getSearch } from "../../api/movieApi";
 import MovieItems from "../../components/MovieItems/MovieItems";
 import useIntersectionObserver from "../../hooks/useIntersectionObserver";
+import Pagination from "../../components/Pagination/Pagination";
 
 const TABS = [
   "movie",
@@ -19,16 +20,24 @@ const TABS = [
 function Search() {
   const [searchParams] = useSearchParams();
   const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [totalPages, setTotalPages] = useState(0);
+
   const [activeTab, setActiveTab] = useState("movie");
   const [intersectingElements, setObserverRef] = useIntersectionObserver({});
 
-  const query = searchParams.get("q");
+  const search = searchParams.get("q");
+  const page = parseInt(searchParams.get("page")) || 1;
   const navigate = useNavigate();
 
   const getData = async () => {
     const params = {
       type: activeTab,
       time: "day",
+    };
+    const query = {
+      search: search,
+      page: page,
     };
     //   setLoading(true);
     setResults([]);
@@ -37,6 +46,7 @@ function Search() {
       console.log(result);
       const sorted = result.results;
       setResults(sorted);
+      setTotalPages(result.total_pages);
       // setTotalPages(result.total_pages);
       console.log(result);
       const element = document.querySelector(".movies-header");
@@ -49,12 +59,12 @@ function Search() {
   };
   useEffect(() => {
     getData();
-  }, [activeTab, query]);
+  }, [activeTab, search, page]);
 
   return (
     <Layout title="Search">
       <div id="search">
-        <h2>Hasil Pencarian: {query}</h2>
+        <h2>Hasil Pencarian: {search}</h2>
 
         <div>
           <div className="tabs">
@@ -89,6 +99,16 @@ function Search() {
               );
             })}
           </div>
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            handlePrevPage={() =>
+              navigate(`/search?q=${search}&page=${page - 1}`)
+            }
+            handleNextPage={() =>
+              navigate(`/search?q=${search}&page=${page + 1}`)
+            }
+          />
         </div>
       </div>
     </Layout>

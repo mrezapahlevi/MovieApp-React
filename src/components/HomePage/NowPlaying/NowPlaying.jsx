@@ -55,7 +55,6 @@ function NowPlaying() {
           swiper.slides.forEach((slide) => {
             const slideProgress = slide.progress;
             const innerOffset = swiper.width * interleaveOffset;
-            console.log(swiper);
             const innerTranslate = slideProgress * innerOffset;
             const bg = slide.querySelector(".slide-bgimg");
 

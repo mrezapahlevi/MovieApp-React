@@ -9,7 +9,7 @@
 }
 
 #trending .trending > h3 {
-  color: #fff;
+  color: var(--text-color);
   font-size: 30px;
 }
 
@@ -65,7 +65,7 @@
 }
 
 #trending_card .movie_info > h2 {
-  color: #fff;
+  color: var(--text-color);
   font-size: 20px;
   margin-bottom: 10px;
 }

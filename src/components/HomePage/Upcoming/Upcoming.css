@@ -1,6 +1,6 @@
 #upcoming {
   padding: 2rem 0;
-  color: white;
+  color: var(--text-color);
   width: 90%;
   max-width: 1400px;
   margin: 0 auto;
@@ -12,10 +12,10 @@
   /* margin-bottom: 1.5rem; */
   font-weight: 600;
   /* border: 1px solid red; */
+  color: var(--text-color);
 }
 
 #upcoming .title {
-  color: #fff;
   box-sizing: border-box;
   width: 200px;
   height: 300px;
@@ -116,6 +116,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: white;
 }
 
 #upcoming .movie-meta {

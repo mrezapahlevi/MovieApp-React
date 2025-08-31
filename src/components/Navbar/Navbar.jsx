@@ -7,8 +7,16 @@ function Navbar() {
   const [searchText, setSearchText] = useState("");
   const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    return (
+      localStorage.getItem("darkMode") === "true" ||
+      (window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    );
+  });
   const navigate = useNavigate();
   const location = useLocation();
+  const isHome = location.pathname === "/";
 
   const genres = [
     {
@@ -58,9 +66,24 @@ function Navbar() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("darkMode", "true");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+      localStorage.setItem("darkMode", "false");
+    }
+  }, [darkMode]);
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
     console.log(!isMenuOpen);
+  };
+
+  const toggleDarkMode = () => {
+    setDarkMode(!darkMode);
+    if (isMobile) setIsMenuOpen(false);
   };
 
   return (
@@ -80,7 +103,11 @@ function Navbar() {
               <div className="hamburger-line"></div>
             </div>
           ) : (
-            <div className="navbar-logo" onClick={() => navigate("/")}>
+            <div
+              className="navbar-logo"
+              style={{ color: isHome || darkMode ? "white" : "black" }}
+              onClick={() => navigate("/")}
+            >
               MovieApp
             </div>
           )}
@@ -96,24 +123,40 @@ function Navbar() {
                     </div>
                   </div>
 
-                  <div
-                    className="mobile-menu-item"
-                    onClick={() => {
-                      navigate("/movie/1");
-                      setIsMenuOpen(false);
-                    }}
-                  >
-                    <span>Movies</span>
+                  <div className="mobile-menu-items">
+                    <div
+                      className="mobile-menu-item"
+                      onClick={() => {
+                        navigate("/movie/1");
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      <span>Movies</span>
+                    </div>
+
+                    <div
+                      className="mobile-menu-item"
+                      onClick={() => {
+                        navigate("/tv/1");
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      <span>TV Shows</span>
+                    </div>
                   </div>
 
-                  <div
-                    className="mobile-menu-item"
-                    onClick={() => {
-                      navigate("/tv/1");
-                      setIsMenuOpen(false);
-                    }}
-                  >
-                    <span>TV Shows</span>
+                  <div className="mobile-menu-footer">
+                    <div className="dark-mode-toggle">
+                      <span className="label-text">Dark Mode</span>
+                      <label className="switch">
+                        <input
+                          type="checkbox"
+                          checked={darkMode}
+                          onChange={toggleDarkMode}
+                        />
+                        <span className="slider"></span>
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -124,7 +167,10 @@ function Navbar() {
           )}
 
           {/* Menu Kategori */}
-          <div className="navbar-menu">
+          <div
+            className="navbar-menu"
+            style={{ color: isHome || darkMode ? "white" : "black" }}
+          >
             <div
               className="menu-item"
               onMouseEnter={() => setShowDropdown(true)}
@@ -166,10 +212,31 @@ function Navbar() {
             </svg>
             <input
               type="text"
-              placeholder="Search movies..."
+              placeholder={`${searchText ? searchText : "Search Movies"}`}
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
             />
+          </div>
+
+          {/* DarkMode */}
+
+          <div className="dark-mode-toggle desktop">
+            <div className="dark-mode-icon">
+              {darkMode ? (
+                <img src="/images/moon.png" />
+              ) : (
+                <img src="/images/sun.png" />
+              )}
+            </div>
+
+            <label className="switch">
+              <input
+                type="checkbox"
+                checked={darkMode}
+                onChange={toggleDarkMode}
+              />
+              <span className="slider"></span>
+            </label>
           </div>
         </div>
       </nav>

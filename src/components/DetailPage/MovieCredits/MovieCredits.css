@@ -1,6 +1,6 @@
 #movie-credits.credits-section {
   padding: 2rem 0;
-  color: white;
+  color: var(--text-color);
   width: 90%;
   max-width: 1400px;
   margin: 0 auto;
@@ -15,14 +15,14 @@
   display: flex;
   gap: 1rem;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid var(--bg-tertiary);
   padding-bottom: 0.5rem;
 }
 
 #movie-credits .tab-button {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--bg-tertiary);
   font-size: 1.1rem;
   font-weight: bold;
   padding: 0.5rem 1rem;
@@ -31,7 +31,7 @@
 }
 
 #movie-credits .tab-button.active {
-  color: white;
+  color: var(--text-color);
 }
 
 #movie-credits .tab-button.active::after {

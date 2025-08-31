@@ -1,22 +1,23 @@
 .custom-dropdown {
   position: relative;
   width: 200px;
-  color: white;
+  color: var(--text-color);
   z-index: 101;
 }
 
 .dropdown-header {
-  background-color: #141414;
+  background-color: var(--bg-secondary);
   padding: 0.75rem 1rem;
   border: 1px solid #333;
   border-radius: 4px;
   cursor: pointer;
   user-select: none;
-  transition: background 0.3s ease;
+  transition: background-color 0.3s ease;
 }
 
 .dropdown-header:hover {
   background-color: #1f1f1f;
+  color: white;
 }
 
 .dropdown-arrow {
@@ -28,7 +29,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  background-color: #141414;
+  background-color: var(--bg-secondary);
   border: 1px solid #333;
   border-top: none;
   position: absolute;
@@ -44,4 +45,5 @@
 
 .dropdown-item:hover {
   background-color: #2a2a2a;
+  color: white;
 }

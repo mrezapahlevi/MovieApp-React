@@ -1,10 +1,8 @@
 .genre-page {
   margin-top: 4rem;
   padding: 2rem 4%;
-  color: white;
-  /* font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; */
+  color: var(--text-color);
   min-height: 100vh;
-  /* background-color: #141414; */
 }
 
 .page-title {
@@ -14,7 +12,7 @@
 }
 
 .loading {
-  color: white;
+  color: var(--text-color);
   text-align: center;
   padding: 4rem;
   font-size: 1.5rem;
@@ -46,6 +44,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
+  color: white;
 }
 
 .genre-name {

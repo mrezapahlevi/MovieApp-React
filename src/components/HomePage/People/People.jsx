@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./People.css";
 import CardList from "../../CardList/CardList";
+import { getPeople } from "../../../api/movieApi";
 function People() {
   const [poeple, setPoeple] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -9,231 +10,27 @@ function People() {
   const [totalPages, setTotalPages] = useState(0);
   const navigate = useNavigate();
 
-  const mockPoeple = {
-    page: 1,
-    results: [
-      {
-        id: 5248794,
-        name: "桃乃木かな",
-        original_name: "桃乃木かな",
-        media_type: "person",
-        adult: false,
-        popularity: 0.3865,
-        gender: 0,
-        profile_path: null,
-      },
-      {
-        id: 5087341,
-        name: "雷火剑",
-        original_name: "雷火剑",
-        media_type: "person",
-        adult: false,
-        popularity: 0.2731,
-        gender: 0,
-        known_for_department: "Creator",
-        profile_path: null,
-      },
-      {
-        id: 3465682,
-        name: "Manami Shindo",
-        original_name: "新藤まなみ",
-        media_type: "person",
-        adult: false,
-        popularity: 18.7386,
-        gender: 1,
-        known_for_department: "Acting",
-        profile_path: "/eLxua9KOl2bAiI6YLdghr7BOkSU.jpg",
-      },
-      {
-        id: 2710789,
-        name: "Seung Ha",
-        original_name: "채승하",
-        media_type: "person",
-        adult: false,
-        popularity: 1.3908,
-        gender: 1,
-        known_for_department: "Acting",
-        profile_path: "/nvSJiHakYrDa3CedKSVOEsbLLX8.jpg",
-      },
-      {
-        id: 1037546,
-        name: "Katya Santos",
-        original_name: "Katya Santos",
-        media_type: "person",
-        adult: false,
-        popularity: 1.5688,
-        gender: 1,
-        known_for_department: "Acting",
-        profile_path: "/oOEHYLbJKZRvluYzqFJwrFpJ1pc.jpg",
-      },
-      {
-        id: 880,
-        name: "Ben Affleck",
-        original_name: "Ben Affleck",
-        media_type: "person",
-        adult: false,
-        popularity: 6.6208,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/aTcqu8cI4wMohU17xTdqmXKTGrw.jpg",
-      },
-      {
-        id: 2472212,
-        name: "Sae Bom",
-        original_name: "Sae Bom",
-        media_type: "person",
-        adult: false,
-        popularity: 1.125,
-        gender: 1,
-        known_for_department: "Acting",
-        profile_path: "/mM43mwxU8YAbRFJPFEwoFYV0CQO.jpg",
-      },
-      {
-        id: 1158,
-        name: "Al Pacino",
-        original_name: "Al Pacino",
-        media_type: "person",
-        adult: false,
-        popularity: 5.8984,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
-      },
-      {
-        id: 1572098,
-        name: "Yoshiko Fujita",
-        original_name: "悠木圭子",
-        media_type: "person",
-        adult: false,
-        popularity: 0.1647,
-        gender: 1,
-        known_for_department: "Acting",
-        profile_path: null,
-      },
-      {
-        id: 10990,
-        name: "Emma Watson",
-        original_name: "Emma Watson",
-        media_type: "person",
-        adult: false,
-        popularity: 22.0407,
-        gender: 1,
-        known_for_department: "Acting",
-        profile_path: "/A14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
-      },
-      {
-        id: 2524,
-        name: "Tom Hardy",
-        original_name: "Tom Hardy",
-        media_type: "person",
-        adult: false,
-        popularity: 17.1923,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
-      },
-      {
-        id: 5066876,
-        name: "苍井空",
-        original_name: "苍井空",
-        media_type: "person",
-        adult: false,
-        popularity: 0.1534,
-        gender: 0,
-        known_for_department: "Acting",
-        profile_path: null,
-      },
-      {
-        id: 10859,
-        name: "Ryan Reynolds",
-        original_name: "Ryan Reynolds",
-        media_type: "person",
-        adult: false,
-        popularity: 8.9194,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/l4t0lLxAKMOXG9zCHFQH4WyoQOO.jpg",
-      },
-      {
-        id: 6431,
-        name: "Darren Aronofsky",
-        original_name: "Darren Aronofsky",
-        media_type: "person",
-        adult: false,
-        popularity: 1.7076,
-        gender: 2,
-        known_for_department: "Directing",
-        profile_path: "/tOjz8mVI2HeQBvU6KNjIExMBsXL.jpg",
-      },
-      {
-        id: 54789,
-        name: "Sean Patrick Flanery",
-        original_name: "Sean Patrick Flanery",
-        media_type: "person",
-        adult: false,
-        popularity: 0.9113,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/aHQtxIjMEDWdXqvFJplx0Kcwdn6.jpg",
-      },
-      {
-        id: 5344586,
-        name: "石川澪",
-        original_name: "石川澪",
-        media_type: "person",
-        adult: false,
-        popularity: 0.1577,
-        gender: 0,
-        profile_path: null,
-      },
-      {
-        id: 31,
-        name: "Tom Hanks",
-        original_name: "Tom Hanks",
-        media_type: "person",
-        adult: false,
-        popularity: 9.2472,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/eKF1sGJRrZJbfBG1KirPt1cfNd3.jpg",
-      },
-      {
-        id: 2963,
-        name: "Nicolas Cage",
-        original_name: "Nicolas Cage",
-        media_type: "person",
-        adult: false,
-        popularity: 5.9007,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/ar33qcWbEgREn07ZpXv5Pbj8hbM.jpg",
-      },
-      {
-        id: 3904236,
-        name: "Azi Acosta",
-        original_name: "Azi Acosta",
-        media_type: "person",
-        adult: false,
-        popularity: 1.7731,
-        gender: 1,
-        known_for_department: "Acting",
-        profile_path: "/ANDA47GMfwbCtHfKafl09rcv6c.jpg",
-      },
-      {
-        id: 287,
-        name: "Brad Pitt",
-        original_name: "Brad Pitt",
-        media_type: "person",
-        adult: false,
-        popularity: 7.6721,
-        gender: 2,
-        known_for_department: "Acting",
-        profile_path: "/bSk1OGSQ95RDxbUYuIw2NzJDcCa.jpg",
-      },
-    ],
-    total_pages: 246,
-    total_results: 4915,
+  const getData = async () => {
+    setLoading(true);
+    setPoeple([]);
+    try {
+      const result = await getPeople({ page: currentPage });
+      console.log(result);
+      setPoeple(result.results);
+      setTotalPages(result.total_pages);
+      // if (firstLoad) {
+      //   setFirstLoad(false);
+      // }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    getData();
+  }, [currentPage]);
 
   const handlePersonClick = (personId) => {
     navigate(`/person/${personId}`);
@@ -247,9 +44,9 @@ function People() {
     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
 
-  useEffect(() => {
-    setPoeple(mockPoeple.results);
-  }, []);
+  // useEffect(() => {
+  //   setPoeple(mockPoeple.results);
+  // }, []);
 
   return (
     <section className="trending-people-section">
@@ -309,6 +106,7 @@ const PeopleItems = ({ people }) => {
                   e.target.src =
                     "https://via.placeholder.com/300x450?text=No+Image";
                 }}
+                onDragStart={(e) => e.preventDefault()}
               />
             ) : (
               <div className="placeholder-image">

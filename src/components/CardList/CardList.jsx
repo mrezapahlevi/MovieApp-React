@@ -18,41 +18,6 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   const titleTopRef = useRef(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (scrollRef.current) {
-      const container = scrollRef.current;
-      const handleWheel = (e) => {
-        const atLeft = container.scrollLeft === 0;
-        const atRight =
-          Math.ceil(container.scrollLeft + container.clientWidth) >=
-          container.scrollWidth;
-
-        console.log(atRight);
-
-        // Jika belum mentok kiri/kanan, gunakan scroll horizontal
-        if (!atLeft && !atRight) {
-          e.preventDefault();
-          container.scrollLeft += e.deltaY;
-        } else if ((atLeft && e.deltaY < 0) || (atRight && e.deltaY > 0)) {
-          // Sudah mentok dan user mau scroll ke arah luar -> biarkan scroll vertikal
-          // Jadi tidak ada preventDefault di sini
-        } else {
-          // Masih bisa scroll ke arah sebaliknya
-          e.preventDefault();
-          container.scrollLeft += e.deltaY;
-        }
-      };
-
-      container.addEventListener("wheel", handleWheel, {
-        passive: false,
-      });
-
-      return () => {
-        container.removeEventListener("wheel", handleWheel);
-      };
-    }
-  }, []);
-
   const handleMouseDown = (e) => {
     console.log(e);
 
@@ -83,7 +48,7 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   };
 
   const handleTouchStart = (e) => {
-    console.log(e);
+    // console.log(e);
     e.preventDefault();
     setIsDragging(true);
     setStartX(e.touches[0].clientX);

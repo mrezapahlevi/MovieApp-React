@@ -5,6 +5,7 @@ import { getDiscover } from "../../api/movieApi";
 import useIntersectionObserver from "../../hooks/useIntersectionObserver";
 import { useNavigate, useParams } from "react-router-dom";
 import MovieItems from "../../components/MovieItems/MovieItems";
+import Pagination from "../../components/Pagination/Pagination";
 
 function Movies() {
   const { type, page, genre } = useParams();
@@ -93,38 +94,21 @@ function Movies() {
                   intersectingElements[card] ? "active" : ""
                 }`}
                 style={{
-                  animationDelay: `${index / 10 + 0.3}s`,
+                  animationDelay: `${index / 100 + 0.3}s`,
                 }}
-                onClick={() => navigate(`/movie/detail/${movie.id}`)}
+                onClick={() => navigate(`/${type}/detail/${movie.id}`)}
               >
                 <MovieItems movie={movie} />
               </div>
             );
           })}
         </div>
-        <div className="pagination">
-          <button
-            onClick={handlePrevPage}
-            disabled={currentPage === 1}
-            className="pagination-button"
-          >
-            <svg viewBox="0 0 24 24" fill="white">
-              <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" />
-            </svg>
-          </button>
-          <span className="page-info">
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            onClick={handleNextPage}
-            disabled={currentPage === totalPages}
-            className="pagination-button"
-          >
-            <svg viewBox="0 0 24 24" fill="white">
-              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
-            </svg>
-          </button>
-        </div>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          handlePrevPage={handlePrevPage}
+          handleNextPage={handleNextPage}
+        />
       </div>
     </Layout>
   );

@@ -71,9 +71,17 @@ export const getDiscover = async (params, query) => {
 };
 export const getSearch = async (params, query) => {
   const { type } = params;
-  console.log(query);
+  const { search, page } = query;
   const response = await api().get(`/search/${type}`, {
-    params: { query: query },
+    params: { query: search, page },
+  });
+  return response.data;
+};
+
+export const getPeople = async (params) => {
+  const { page } = params;
+  const response = await api().get(`/trending/person/day`, {
+    params: { page },
   });
   return response.data;
 };

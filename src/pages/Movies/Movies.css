@@ -1,7 +1,7 @@
 .movies {
   width: 90%;
   margin: 0 auto;
-  color: #fff;
+  color: var(--text-color);
   margin-top: 6rem;
   padding-bottom: 4rem;
 }
@@ -75,25 +75,6 @@
   color: rgba(255, 255, 255, 0.3);
 }
 
-#movies .movie-info {
-  padding: 0 0.2rem;
-}
-
-#movies .movie-title {
-  font-size: 0.9rem;
-  margin: 0 0 0.3rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#movies .movie-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-
 #movies .vote-average {
   color: #e50914;
   font-weight: bold;
@@ -103,13 +84,6 @@
   display: flex;
   justify-content: center;
   margin-top: 1rem;
-}
-
-#movies .pagination {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
 }
 
 @media screen and (min-width: 768px) {

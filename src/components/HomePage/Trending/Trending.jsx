@@ -72,7 +72,7 @@ function Trending() {
       </div>
       <Swiper
         slidesPerView={3}
-        spaceBetween={250}
+        spaceBetween={200}
         pagination={{
           clickable: true,
         }}

@@ -1,6 +1,6 @@
 #movie-recommend.recommendations-section {
   padding: 2rem 0;
-  color: white;
+  color: var(--text-color);
   width: 90%;
   max-width: 1400px;
   margin: 0 auto;
@@ -21,7 +21,7 @@
 #movie-recommend .toggle-expand {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-color);
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
@@ -30,8 +30,8 @@
 }
 
 #movie-recommend .toggle-expand:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: white;
+  background-color: var(--bg-tertiary);
+  color: var(--text-color);
 }
 
 #movie-recommend .recommendations-grid {
@@ -96,7 +96,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-color);
 }
 
 #movie-recommend .vote-average {

@@ -1,6 +1,6 @@
 .trending-people-section {
   padding: 2rem 4%;
-  color: white;
+  color: var(--text-color);
 }
 
 .section-header {
@@ -8,50 +8,28 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
+  width: 100%;
 }
 
 .section-title {
   font-size: 1.8rem;
   margin: 0;
   font-weight: 500;
+  width: 100%;
+  flex: 2;
 }
 
-.pagination {
+.section-header .pagination {
   display: flex;
   align-items: center;
-  gap: 1rem;
-}
-
-.pagination-button {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.pagination-button:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.3);
-}
-
-.pagination-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.pagination-button svg {
-  width: 20px;
-  height: 20px;
+  gap: 1.5rem;
+  flex: 1;
+  justify-content: flex-end;
 }
 
 .page-info {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-color);
 }
 
 .people-grid {
@@ -61,16 +39,16 @@
 }
 
 .person-card {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-secondary);
   border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.2s, background-color 0.2s;
+  transition: background-color 0.2s;
   cursor: pointer;
 }
 
 .person-card:hover {
   transform: scale(1.03);
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--bg-tertiary);
 }
 
 .person-image {
@@ -98,7 +76,7 @@
 .placeholder-image svg {
   width: 50%;
   height: 50%;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-color);
 }
 
 .person-info {
@@ -115,7 +93,7 @@
 
 .person-department {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-color);
   margin: 0 0 0.8rem;
 }
 
@@ -125,7 +103,7 @@
 
 .known-for-title {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-color);
   margin: 0 0 0.3rem;
 }
 
@@ -159,7 +137,7 @@
 }
 
 .loading {
-  color: white;
+  color: var(--text-color);
   text-align: center;
   padding: 2rem;
   font-size: 1.2rem;

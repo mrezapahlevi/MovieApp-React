@@ -61,7 +61,7 @@ const Detail = ({ movieId }) => {
   };
 
   return (
-    <Layout title={movie.title || movie.original_name}>
+    <Layout title={movie?.title || movie?.original_name}>
       <div id="movie_detail" className="movie-detail-container">
         {/* Hero Section dengan backdrop */}
         <div
@@ -124,21 +124,26 @@ const Detail = ({ movieId }) => {
           </div>
         </div>
 
-        {/* Detail Section */}
-        {type === "movie" ? (
-          <MovieDetailSection movie={movie} formatCurrency={formatCurrency} />
-        ) : (
-          <TvSeriesDetailSection series={movie} formatRuntime={formatRuntime} />
-        )}
+        <div className="movie-detail-content">
+          {/* Detail Section */}
+          {type === "movie" ? (
+            <MovieDetailSection movie={movie} formatCurrency={formatCurrency} />
+          ) : (
+            <TvSeriesDetailSection
+              series={movie}
+              formatRuntime={formatRuntime}
+            />
+          )}
 
-        {/* Credits */}
-        <MovieCredits params={{ type, id }} />
+          {/* Credits */}
+          <MovieCredits params={{ type, id }} />
 
-        {/* Trailers */}
-        <MovieVideos params={{ type, id }} />
+          {/* Trailers */}
+          <MovieVideos params={{ type, id }} />
 
-        {/* Recommendations */}
-        <MovieRecommend params={{ type, id }} />
+          {/* Recommendations */}
+          <MovieRecommend params={{ type, id }} />
+        </div>
       </div>
     </Layout>
   );

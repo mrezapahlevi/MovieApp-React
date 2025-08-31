@@ -1,6 +1,6 @@
 #popular {
   padding: 2rem 0;
-  color: white;
+  color: var(--text-color);
   width: 90%;
   max-width: 1400px;
   margin: 0 auto;
@@ -15,7 +15,7 @@
 }
 
 #popular .title {
-  color: #fff;
+  color: var(--text-color);
   box-sizing: border-box;
   width: 200px;
   height: 300px;
@@ -116,6 +116,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: white;
 }
 
 #popular .movie-meta {

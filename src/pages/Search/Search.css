@@ -1,7 +1,7 @@
 #search {
   width: 90%;
   margin: 0 auto;
-  color: #fff;
+  color: var(--text-color);
   margin-top: 6rem;
   padding-bottom: 4rem;
 }
@@ -17,7 +17,7 @@
 #search .tab-button {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-color);
   font-size: 1.1rem;
   font-weight: bold;
   padding: 0.5rem 0;
@@ -31,7 +31,7 @@
 #search .search-list {
   margin-top: 2rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 1.5rem;
 }
 

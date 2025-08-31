@@ -1,7 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 
 :root {
-  --primary-color: #e50914;
+  --bg-color: #f9f9f9;
+  --bg-secondary: #e2e8f0;
+  --bg-tertiary: rgba(0, 0, 0, 0.5);
+  --bg-fourthary: rgba(0, 0, 0, 0.05);
+  --text-color: #202124;
+  --text-secondary: #4b5563;
+}
+
+[data-theme="dark"] {
+  --bg-color: #010101;
+  --bg-secondary: #141414;
+  --bg-tertiary: rgba(255, 255, 255, 0.5);
+  --bg-fourthary: rgba(255, 255, 255, 0.05);
+  --text-color: #e8eaed;
+  --text-secondary: #d2d2d2;
 }
 
 * {
@@ -12,7 +26,8 @@
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
-  background-color: #010101;
+  background-color: var(--bg-color);
+  transition: background-color 0.3s ease;
 }
 
 #root {
@@ -29,7 +44,7 @@ a {
 
 /* Styling untuk pagination bullet */
 .swiper-pagination-bullet {
-  background-color: white !important; /* Warna bullet yang tidak aktif */
+  background-color: gray !important; /* Warna bullet yang tidak aktif */
   opacity: 0.6; /* Bullet tidak aktif lebih transparan */
   transition: background-color 0.3s ease, opacity 0.3s ease; /* Animasi transisi */
 }

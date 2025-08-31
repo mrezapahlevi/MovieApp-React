@@ -1,6 +1,6 @@
 #movie-video.videos-section {
   padding: 2rem 0;
-  color: white;
+  color: var(--text-color);
   width: 90%;
   max-width: 1400px;
   margin: 0 auto;
@@ -46,7 +46,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--bg-tertiary);
   font-size: 0.9rem;
 }
 
@@ -138,7 +138,7 @@
   align-items: center;
   gap: 0.8rem;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--bg-tertiary);
 }
 
 #movie-video .thumbnail-type {

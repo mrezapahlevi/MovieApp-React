@@ -28,7 +28,7 @@
 }
 
 .scroll-container::-webkit-scrollbar-track {
-  background-color: #141414;
+  background-color: var(--bg-secondary);
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
@@ -69,7 +69,7 @@
 
 @media (min-width: 768px) {
   .scroll-container {
-    height: 400px;
+    height: 330px;
   }
 }
 
