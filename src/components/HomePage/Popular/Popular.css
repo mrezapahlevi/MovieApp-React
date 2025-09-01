@@ -76,6 +76,7 @@
   border-radius: 4px;
   overflow: hidden;
   position: relative;
+  border-radius: 1rem;
 }
 
 #popular .movie-poster img {

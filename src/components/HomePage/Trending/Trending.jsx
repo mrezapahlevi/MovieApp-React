@@ -5,9 +5,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { getTrending } from "../../../api/movieApi";
 import Dropdown from "../../Dropdown/Dropdown";
-import { BACKDROP_URL } from "../../../api/baseApi";
+import { BACKDROP_URL, POSTER_URL } from "../../../api/baseApi";
 import Rate from "../../Rate/Rate";
 import { Link } from "react-router-dom";
+import CardList from "../../CardList/CardList";
 
 function Trending() {
   const [data, setData] = useState([]);
@@ -60,7 +61,7 @@ function Trending() {
   return (
     <div id="trending">
       <div className="trending">
-        <h3>Trending</h3>
+        <h3>Trending Now</h3>
         <div className="trending-header">
           <Dropdown items={itemsDropdown} onSelect={setdropdownActive} />
           <Toggle
@@ -70,26 +71,13 @@ function Trending() {
           />
         </div>
       </div>
-      <Swiper
-        slidesPerView={3}
-        spaceBetween={200}
-        pagination={{
-          clickable: true,
-        }}
-        modules={[Pagination]}
-        className="mySwiper"
-        style={{
-          padding: "0 4rem",
-        }}
-      >
-        {data?.map((movie, index) => (
-          <SwiperSlide key={index}>
-            <div className="trending_card">
-              <TrendingItem movie={movie} />
-            </div>
-          </SwiperSlide>
+      <CardList>
+        {data?.map((movie) => (
+          <div className="trending_card">
+            <TrendingItem movie={movie} />
+          </div>
         ))}
-      </Swiper>
+      </CardList>
     </div>
   );
 }
@@ -99,18 +87,18 @@ const TrendingItem = ({ movie }) => {
     <div id="trending_card">
       <Link className="movie_card" to={`/movie/detail/${movie.id}`}>
         <img
-          src={`${BACKDROP_URL}${movie.backdrop_path}`}
+          src={`${POSTER_URL}${movie.poster_path}`}
           alt={movie.title}
           className="movie_card_img"
         />
-        <div className="movie_info_container">
-          <div className="movie_info">
-            <h2>{movie.title || movie.original_name}</h2>
-            <Rate value={movie.vote_average} />
-            {/* <p>{movie.overview}</p> */}
-          </div>
-        </div>
       </Link>
+      <div className="movie_info_container">
+        <div className="movie_info">
+          <h2>{movie.title || movie.original_name}</h2>
+          <Rate value={movie.vote_average} />
+          {/* <p>{movie.overview}</p> */}
+        </div>
+      </div>
     </div>
   );
 };

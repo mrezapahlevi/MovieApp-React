@@ -69,7 +69,7 @@
 
 @media (min-width: 768px) {
   .scroll-container {
-    height: 330px;
+    /* height: 400px; */
   }
 }
 

@@ -10,7 +10,7 @@
 }
 
 [data-theme="dark"] {
-  --bg-color: #010101;
+  --bg-color: #12151a;
   --bg-secondary: #141414;
   --bg-tertiary: rgba(255, 255, 255, 0.5);
   --bg-fourthary: rgba(255, 255, 255, 0.05);
