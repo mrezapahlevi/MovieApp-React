@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./MovieVideos.css";
 import { getTrailers } from "../../../api/movieApi";
+import Loading from "../../Loading/Loading";
 
 const MovieVideos = ({ params }) => {
   const { type, id } = params;
@@ -30,6 +31,10 @@ const MovieVideos = ({ params }) => {
 
   if (youtubeVideos?.length === 0) {
     return null;
+  }
+
+  if (loading) {
+    return <Loading />;
   }
 
   return (

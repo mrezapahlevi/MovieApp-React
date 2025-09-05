@@ -9,9 +9,7 @@
 #popular .header-title {
   transform: scale(0) translateY(-100px);
   font-size: 1.8rem;
-  /* margin-bottom: 1.5rem; */
   font-weight: 600;
-  /* border: 1px solid red; */
 }
 
 #popular .title {
@@ -22,7 +20,6 @@
   position: absolute;
   display: flex;
   align-items: center;
-  /* overflow: hidden; */
 }
 
 #popular .title p {
@@ -59,11 +56,6 @@
 #popular .movie-card.active {
   opacity: 1;
 }
-/* 
-#popular .movie-card:first-child {
-  border: 1px solid red;
-  z-index: -10;
-} */
 
 #popular .movie-card:hover {
   transform: scale(1.05);

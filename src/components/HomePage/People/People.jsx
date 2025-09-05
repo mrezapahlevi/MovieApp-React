@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import "./People.css";
 import CardList from "../../CardList/CardList";
 import { getPeople } from "../../../api/movieApi";
+import Loading from "../../Loading/Loading";
 function People() {
   const [poeple, setPoeple] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const navigate = useNavigate();
 
   const getData = async () => {
     setLoading(true);
@@ -28,10 +27,6 @@ function People() {
     getData();
   }, [currentPage]);
 
-  const handlePersonClick = (personId) => {
-    // TODO
-  };
-
   const handlePrevPage = () => {
     if (currentPage > 1) setCurrentPage(currentPage - 1);
   };
@@ -39,6 +34,10 @@ function People() {
   const handleNextPage = () => {
     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <section className="trending-people-section">
@@ -68,10 +67,6 @@ function People() {
           </button>
         </div>
       </div>
-
-      {/* <div className="people-grid">
-        <PeopleItems people={poeple} />
-      </div> */}
 
       <CardList>
         <PeopleItems people={poeple} />
@@ -117,13 +112,7 @@ const PeopleItems = ({ people }) => {
             <p className="person-department">{person.known_for_department}</p>
             <div className="known-for">
               <p className="known-for-title">Known For:</p>
-              <div className="known-for-items">
-                {/* {person.known_for_department.slice(0, 3).map((item) => (
-                    <span key={item.id} className="known-for-item">
-                      {item.title || item.name}
-                    </span>
-                  ))} */}
-              </div>
+              <div className="known-for-items"></div>
             </div>
             <div className="popularity">
               <svg viewBox="0 0 24 24" fill="#e50914">

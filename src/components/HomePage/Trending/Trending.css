@@ -91,10 +91,8 @@
   font-size: 15px;
 }
 
-/* Responsive adjustments */
 @media (min-width: 768px) {
   #trending_card .movie_card_img {
-    /* height: 250px; md:h-[250px] */
     width: 300px;
   }
 }

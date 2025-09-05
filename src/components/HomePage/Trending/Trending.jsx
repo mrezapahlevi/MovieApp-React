@@ -7,6 +7,7 @@ import { POSTER_URL } from "../../../api/baseApi";
 import Rate from "../../Rate/Rate";
 import { Link } from "react-router-dom";
 import CardList from "../../CardList/CardList";
+import Loading from "../../Loading/Loading";
 
 function Trending() {
   const [data, setData] = useState([]);
@@ -52,9 +53,6 @@ function Trending() {
     getData();
   }, []);
 
-  if (loading) {
-    return <div className="loading">Loading Trending</div>;
-  }
   return (
     <div id="trending">
       <div className="trending">
@@ -68,13 +66,17 @@ function Trending() {
           />
         </div>
       </div>
-      <CardList>
-        {data?.map((movie) => (
-          <div className="trending_card">
-            <TrendingItem movie={movie} />
-          </div>
-        ))}
-      </CardList>
+      {loading ? (
+        <Loading />
+      ) : (
+        <CardList>
+          {data?.map((movie) => (
+            <div className="trending_card">
+              <TrendingItem movie={movie} />
+            </div>
+          ))}
+        </CardList>
+      )}
     </div>
   );
 }
@@ -93,7 +95,6 @@ const TrendingItem = ({ movie }) => {
         <div className="movie_info">
           <h2>{movie.title || movie.original_name}</h2>
           <Rate value={movie.vote_average} />
-          {/* <p>{movie.overview}</p> */}
         </div>
       </div>
     </div>

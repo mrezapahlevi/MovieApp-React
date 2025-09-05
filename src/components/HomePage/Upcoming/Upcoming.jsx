@@ -6,14 +6,15 @@ import { getPopulars, getUpcomings } from "../../../api/movieApi";
 import Dropdown from "../../Dropdown/Dropdown";
 import { IoMdArrowForward } from "react-icons/io";
 import useIntersectionObserver from "../../../hooks/useIntersectionObserver";
+import Loading from "../../Loading/Loading";
 const Upcoming = () => {
   const [upcoming, setUpcoming] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   const navigate = useNavigate();
 
   const getData = async () => {
-    setLoading(true);
+    setIsLoading(true);
 
     try {
       const result = await getUpcomings();
@@ -21,17 +22,13 @@ const Upcoming = () => {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
   useEffect(() => {
     getData();
   }, []);
-
-  if (loading) {
-    return <div className="loading">Loading popular movies...</div>;
-  }
 
   const titleTemplate = (titleRef) => {
     return (
@@ -59,18 +56,22 @@ const Upcoming = () => {
 
   return (
     <div id="upcoming">
-      <CardList
-        itemConfig={{
-          hasEmptySpace: true,
-          lastItemTemplate: lastItemTemplate,
-        }}
-        headerConfig={{
-          title: titleTemplate,
-          titleTop: titleTopTemplate,
-        }}
-      >
-        <UpcomingList upcomings={upcoming} />
-      </CardList>
+      {isLoading ? (
+        <Loading />
+      ) : (
+        <CardList
+          itemConfig={{
+            hasEmptySpace: true,
+            lastItemTemplate: lastItemTemplate,
+          }}
+          headerConfig={{
+            title: titleTemplate,
+            titleTop: titleTopTemplate,
+          }}
+        >
+          <UpcomingList upcomings={upcoming} />
+        </CardList>
+      )}
     </div>
   );
 };

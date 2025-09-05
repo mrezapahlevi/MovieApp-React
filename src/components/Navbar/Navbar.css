@@ -26,7 +26,6 @@
   height: 30px;
   margin-right: 25px;
   cursor: pointer;
-  /* color: white; */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -73,7 +72,6 @@
 
 #navbar .mobile-menu-header {
   padding-bottom: 1rem;
-  /* border-bottom: 1px solid #444; */
   margin-bottom: 1rem;
 }
 
@@ -173,7 +171,6 @@
   padding: 10px 0;
   display: flex;
   flex-direction: column;
-  /* grid-template-columns: repeat(2, 1fr); */
   gap: 5px;
 }
 

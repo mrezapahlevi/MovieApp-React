@@ -6,6 +6,7 @@ import MovieCredits from "../../components/DetailPage/MovieCredits/MovieCredits"
 import MovieVideos from "../../components/DetailPage/MovieVideos/MovieVideos";
 import MovieRecommend from "../../components/DetailPage/MovieRecommen/MovieRecommend";
 import Layout from "../../components/Layout";
+import Loading from "../../components/Loading/Loading";
 
 const Detail = () => {
   const { type, id } = useParams();
@@ -30,7 +31,7 @@ const Detail = () => {
   }, [type, id]);
 
   if (loading) {
-    return <div className="loading">Loading Detail...</div>;
+    return <Loading />;
   }
 
   const toggleOverview = () => {

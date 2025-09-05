@@ -18,9 +18,9 @@
 #movie-video .video-container {
   position: relative;
   width: 100%;
-  max-width: 900px; /* Ganti sesuai seberapa kecil yang kamu mau */
-  aspect-ratio: 16 / 9; /* Modern CSS */
-  margin: 0 auto; /* center horizontally */
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
   overflow: hidden;
   border-radius: 8px;
 }
