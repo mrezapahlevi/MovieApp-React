@@ -1,11 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Toggle from "../../Toggle/Toggle";
 import "./Trending.css";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
 import { getTrending } from "../../../api/movieApi";
 import Dropdown from "../../Dropdown/Dropdown";
-import { BACKDROP_URL, POSTER_URL } from "../../../api/baseApi";
+import { POSTER_URL } from "../../../api/baseApi";
 import Rate from "../../Rate/Rate";
 import { Link } from "react-router-dom";
 import CardList from "../../CardList/CardList";
@@ -34,7 +32,6 @@ function Trending() {
     try {
       const result = await getTrending(params);
       setData(result.results);
-      console.log("trending", result);
       if (firstLoad) {
         setFirstLoad(false);
       }

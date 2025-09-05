@@ -115,12 +115,17 @@
 #movie_detail .detail-item {
   margin-bottom: 1rem;
   display: flex;
-  gap: 50px;
+  gap: 0.5rem;
+}
+
+#movie_detail .detail-item a {
+  color: rgb(0, 89, 255);
+  font-style: italic;
 }
 
 #movie_detail .detail-label {
   font-weight: bold;
-  min-width: 200px;
+  min-width: 120px;
   color: var(--text-secondary);
 }
 

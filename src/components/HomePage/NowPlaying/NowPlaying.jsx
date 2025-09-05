@@ -4,18 +4,18 @@ import { Controller, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { BACKDROP_URL } from "../../../api/baseApi";
 import "./NowPlaying.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Rate from "../../Rate/Rate";
 function NowPlaying() {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const navigate = useNavigate();
   const mainSwiperRef = useRef(null);
   const navSwiperRef = useRef(null);
   const interleaveOffset = 0.5;
 
-  // Handle controller after both swipers are initialized
   useEffect(() => {
     if (
       mainSwiperRef.current &&
@@ -33,7 +33,6 @@ function NowPlaying() {
       const result = await getNowPlaying();
       const sorted = result.results;
       setData(sorted);
-      console.log(result);
       setIsLoading(false);
     } catch (error) {
       console.log(error);
@@ -113,7 +112,16 @@ function NowPlaying() {
                     <Rate value={vote_average / 2} />
                   </div>
                   <div className="movie_overview">{overview}</div>
-                  <button className="movie_button">Lihat Selengkapnya</button>
+                  <button
+                    onClick={() => {
+                      navigate(
+                        `/${first_air_date ? "tv" : "movie"}/detail/${id}`
+                      );
+                    }}
+                    className="movie_button"
+                  >
+                    Lihat Selengkapnya
+                  </button>
                 </div>
               </div>
             </SwiperSlide>

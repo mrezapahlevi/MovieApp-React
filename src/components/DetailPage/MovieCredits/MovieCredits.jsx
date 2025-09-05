@@ -7,42 +7,6 @@ const MovieCredits = ({ params }) => {
   const [visibleItems, setVisibleItems] = useState(10);
   const [credits, setCredits] = useState(null);
   const [loading, setLoading] = useState(false);
-  const mockCredits = {
-    id: 550,
-    cast: [
-      {
-        adult: false,
-        gender: 2,
-        id: 819,
-        known_for_department: "Acting",
-        name: "Edward Norton",
-        original_name: "Edward Norton",
-        popularity: 18.737,
-        profile_path: "/5XBzD5WuTyVQZeS4VI25z2moMeY.jpg",
-        cast_id: 4,
-        character: "The Narrator",
-        credit_id: "52fe4250c3a36847f80149f3",
-        order: 0,
-      },
-      // ... lebih banyak cast
-    ],
-    crew: [
-      {
-        adult: false,
-        gender: 2,
-        id: 7467,
-        known_for_department: "Directing",
-        name: "David Fincher",
-        original_name: "David Fincher",
-        popularity: 10.896,
-        profile_path: "/dcB7JYjDhDTrDULlXQ8hQlZQmUx.jpg",
-        credit_id: "52fe4250c3a36847f80149c3",
-        department: "Directing",
-        job: "Director",
-      },
-      // ... lebih banyak crew
-    ],
-  };
 
   const loadMore = () => {
     setVisibleItems((prev) => prev + 10);
@@ -53,7 +17,6 @@ const MovieCredits = ({ params }) => {
     try {
       const result = await getCredits({ type, id });
       setCredits(result);
-      console.log("credits", result);
     } catch (error) {
       console.log(error);
     } finally {
@@ -62,7 +25,6 @@ const MovieCredits = ({ params }) => {
   };
 
   useEffect(() => {
-    // setCredits(mockCredits);
     getData();
   }, []);
 
@@ -95,10 +57,6 @@ const MovieCredits = ({ params }) => {
                     <img
                       src={`https://image.tmdb.org/t/p/w185${person.profile_path}`}
                       alt={person.name}
-                      //   onError={(e) => {
-                      //     e.target.src =
-                      //       "https://via.placeholder.com/185x278?text=No+Image";
-                      //   }}
                     />
                   ) : (
                     <div className="placeholder-image">
@@ -132,10 +90,6 @@ const MovieCredits = ({ params }) => {
                     <img
                       src={`https://image.tmdb.org/t/p/w185${person.profile_path}`}
                       alt={person.name}
-                      //   onError={(e) => {
-                      //     e.target.src =
-                      //       "https://via.placeholder.com/185x278?text=No+Image";
-                      //   }}
                     />
                   ) : (
                     <div className="placeholder-image">

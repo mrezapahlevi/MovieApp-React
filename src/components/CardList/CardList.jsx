@@ -1,9 +1,5 @@
-/* eslint react/prop-types: 0 */
-
 import { useEffect, useRef, useState } from "react";
 import "./CardList.css";
-import { IoMdArrowForward } from "react-icons/io";
-import { useNavigate } from "react-router-dom";
 import useDeviceType from "../../hooks/useDeviceType";
 
 function CardList({ children, itemConfig = {}, headerConfig = {} }) {
@@ -16,13 +12,8 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   const isMobile = useDeviceType();
   const titleRef = useRef(null);
   const titleTopRef = useRef(null);
-  const navigate = useNavigate();
 
   const handleMouseDown = (e) => {
-    console.log(e);
-
-    // query selector from e
-
     setIsDragging(true);
     setStartX(e.clientX);
     setScrollLeft(scrollRef.current.scrollLeft);
@@ -36,7 +27,7 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
     scrollRef.current.scrollLeft = scrollLeft - distance;
   };
 
-  const handleMouseUp = (e) => {
+  const handleMouseUp = () => {
     if (isDragging) {
       scrollRef.current.classList.remove("dragging");
     }
@@ -48,7 +39,6 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   };
 
   const handleTouchStart = (e) => {
-    // console.log(e);
     e.preventDefault();
     setIsDragging(true);
     setStartX(e.touches[0].clientX);
@@ -84,13 +74,9 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   const handleScroll = () => {
     const scrollPosition = scrollRef.current.scrollLeft;
     if (window.innerWidth <= 600) {
-      return; // Fungsi berhenti jika lebar layar <= 600px
+      return;
     }
-    // const title = document.getElementById("title");
     if (titleRef.current && titleTopRef.current && !isMobile) {
-      //   const opacity = Math.max(0, 1 - scrollPosition / 200);
-      //   title.style.opacity = opacity;
-
       const scale = Math.max(0, 1 - scrollPosition / 200);
       titleRef.current.style.transform = `scale(${scale})`;
 
@@ -103,17 +89,10 @@ function CardList({ children, itemConfig = {}, headerConfig = {} }) {
   return (
     <>
       <div className="card-header">
-        {/* <p className="header-title" ref={titleTopRef}>
-          {title}
-        </p> */}
         {titleTop && titleTop(titleTopRef)}
         {dropdownTemplate && dropdownTemplate()}
       </div>
-      <div
-        id="card-list"
-        className="card-list"
-        // style={{ height: `${height ? height + "px" : "350px"}` }}
-      >
+      <div id="card-list" className="card-list">
         {!isMobile && titleElement && titleElement}
         <div
           className={`scroll-container`}

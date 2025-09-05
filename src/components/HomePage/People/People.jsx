@@ -15,12 +15,8 @@ function People() {
     setPoeple([]);
     try {
       const result = await getPeople({ page: currentPage });
-      console.log(result);
       setPoeple(result.results);
       setTotalPages(result.total_pages);
-      // if (firstLoad) {
-      //   setFirstLoad(false);
-      // }
     } catch (error) {
       console.log(error);
     } finally {
@@ -33,7 +29,7 @@ function People() {
   }, [currentPage]);
 
   const handlePersonClick = (personId) => {
-    navigate(`/person/${personId}`);
+    // TODO
   };
 
   const handlePrevPage = () => {
@@ -43,10 +39,6 @@ function People() {
   const handleNextPage = () => {
     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
-
-  // useEffect(() => {
-  //   setPoeple(mockPoeple.results);
-  // }, []);
 
   return (
     <section className="trending-people-section">
@@ -92,11 +84,7 @@ const PeopleItems = ({ people }) => {
   return (
     <>
       {people.map((person) => (
-        <div
-          key={person.id}
-          className="person-card"
-          //   onClick={() => handlePersonClick(person.id)}
-        >
+        <div key={person.id} className="person-card">
           <div className="person-image">
             {person.profile_path ? (
               <img

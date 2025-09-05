@@ -7,7 +7,7 @@ import MovieVideos from "../../components/DetailPage/MovieVideos/MovieVideos";
 import MovieRecommend from "../../components/DetailPage/MovieRecommen/MovieRecommend";
 import Layout from "../../components/Layout";
 
-const Detail = ({ movieId }) => {
+const Detail = () => {
   const { type, id } = useParams();
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -18,7 +18,6 @@ const Detail = ({ movieId }) => {
     try {
       const result = await getDetail({ type, id });
       setMovie(result);
-      console.log(result);
     } catch (error) {
       console.log(error);
     } finally {
@@ -27,19 +26,12 @@ const Detail = ({ movieId }) => {
   };
 
   useEffect(() => {
-    // Simulasi fetch data dari API
-
-    // fetchMovieDetails();
     getData();
   }, [type, id]);
 
   if (loading) {
     return <div className="loading">Loading Detail...</div>;
   }
-
-  // if (!movie) {
-  //   return <div className="error">Movie not found</div>;
-  // }
 
   const toggleOverview = () => {
     setShowFullOverview(!showFullOverview);
@@ -177,7 +169,7 @@ const MovieDetailSection = ({ movie, formatCurrency }) => {
         <div className="detail-item">
           <span className="detail-label">Homepage:</span>
           <a href={movie.homepage} target="_blank" rel="noopener noreferrer">
-            {movie.homepage}
+            Website
           </a>
         </div>
         <div className="detail-item">

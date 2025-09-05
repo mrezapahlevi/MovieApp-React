@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./Genre.css";
 import { useNavigate, useParams } from "react-router-dom";
 import Layout from "../../components/Layout";
@@ -16,7 +16,6 @@ function Genre() {
     try {
       const result = await getGenres({ type });
       setGenres(result.genres);
-      console.log("genres", result);
     } catch (error) {
       console.log(error);
     } finally {
@@ -25,22 +24,20 @@ function Genre() {
   };
 
   useEffect(() => {
-    // setGenres(mockGenres.genres);
     getData();
   }, [type]);
 
   const getRandomColor = () => {
-    const r = Math.floor(Math.random() * 256); // Angka acak untuk merah
-    const g = Math.floor(Math.random() * 256); // Angka acak untuk hijau
-    const b = Math.floor(Math.random() * 256); // Angka acak untuk biru
-    return `rgb(${r}, ${g}, ${b})`; // Mengembalikan dalam format rgb()
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    return `rgb(${r}, ${g}, ${b})`;
   };
 
-  // Fungsi untuk menghasilkan gradien acak
   const generateRandomGradient = () => {
     const color1 = getRandomColor();
     const color2 = getRandomColor();
-    return `linear-gradient(135deg, ${color1} 0%, ${color2} 100%)`; // Gradien dari dua warna acak
+    return `linear-gradient(135deg, ${color1} 0%, ${color2} 100%)`;
   };
 
   const handleGenreClick = (genreId) => {
@@ -67,7 +64,7 @@ function Genre() {
                   <div
                     className="genre-overlay"
                     style={{
-                      background: generateRandomGradient(), // Menerapkan gradien acak
+                      background: generateRandomGradient(),
                     }}
                   ></div>
                 </div>

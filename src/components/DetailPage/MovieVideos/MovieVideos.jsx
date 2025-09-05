@@ -8,43 +8,11 @@ const MovieVideos = ({ params }) => {
   const [videos, setVideos] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const mockVideos = {
-    id: 550,
-    results: [
-      {
-        iso_639_1: "en",
-        iso_3166_1: "US",
-        name: "Fight Club Official Trailer",
-        key: "O-b2VfmmbyA",
-        site: "YouTube",
-        size: 1080,
-        type: "Trailer",
-        official: true,
-        published_at: "2012-05-22T15:39:50.000Z",
-        id: "5e382d1b4ca676001453826d",
-      },
-      {
-        iso_639_1: "en",
-        iso_3166_1: "US",
-        name: "Fight Club TV Spot",
-        key: "BdJKm16Co6M",
-        site: "YouTube",
-        size: 720,
-        type: "Teaser",
-        official: true,
-        published_at: "2012-05-22T15:39:50.000Z",
-        id: "5e382d1b4ca676001453826e",
-      },
-      // ... lebih banyak video
-    ],
-  };
-
   const getData = async () => {
     setLoading(true);
     try {
       const result = await getTrailers({ type, id });
       setVideos(result);
-      console.log("trailers", result);
     } catch (error) {
       console.log(error);
     } finally {
@@ -53,17 +21,15 @@ const MovieVideos = ({ params }) => {
   };
 
   useEffect(() => {
-    // setVideos(mockVideos);
     getData();
   }, []);
 
-  // Filter hanya video dari YouTube
   const youtubeVideos = videos?.results?.filter(
     (video) => video.site === "YouTube" && video.type === "Trailer"
   );
 
   if (youtubeVideos?.length === 0) {
-    return null; // Jangan render jika tidak ada video
+    return null;
   }
 
   return (

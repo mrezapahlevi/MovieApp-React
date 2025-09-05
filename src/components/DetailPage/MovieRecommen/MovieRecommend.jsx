@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./MovieRecommend.css";
-import { getRecommendations, getTrailers } from "../../../api/movieApi";
+import { getRecommendations } from "../../../api/movieApi";
 import { useNavigate } from "react-router-dom";
 import MovieItems from "../../MovieItems/MovieItems";
 
@@ -16,7 +16,6 @@ const MovieRecommend = ({ params }) => {
     try {
       const result = await getRecommendations({ type, id });
       setRecommend(result);
-      console.log("recommen", result);
     } catch (error) {
       console.log(error);
     } finally {
@@ -25,12 +24,11 @@ const MovieRecommend = ({ params }) => {
   };
 
   useEffect(() => {
-    // setRecommend(mockRecommend);
     getData();
   }, []);
 
   if (!recommend || recommend.results.length === 0) {
-    return null; // Jangan render jika tidak ada rekomendasi
+    return null;
   }
 
   const visibleRecommendations = expanded

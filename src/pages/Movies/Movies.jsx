@@ -45,7 +45,6 @@ function Movies() {
       const sorted = result.results;
       setMovies(sorted);
       setTotalPages(result.total_pages);
-      console.log(result);
       const element = document.querySelector(".movies-header");
       element.scrollIntoView({ behavior: "smooth" });
     } catch (error) {

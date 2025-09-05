@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Layout from "../../components/Layout";
 import "./Search.css";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -20,7 +20,6 @@ const TABS = [
 function Search() {
   const [searchParams] = useSearchParams();
   const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
 
   const [activeTab, setActiveTab] = useState("movie");
@@ -39,22 +38,16 @@ function Search() {
       search: search,
       page: page,
     };
-    //   setLoading(true);
     setResults([]);
     try {
       const result = await getSearch(params, query);
-      console.log(result);
       const sorted = result.results;
       setResults(sorted);
       setTotalPages(result.total_pages);
-      // setTotalPages(result.total_pages);
-      console.log(result);
       const element = document.querySelector(".movies-header");
       element.scrollIntoView({ behavior: "smooth" });
     } catch (error) {
       console.log(error);
-    } finally {
-      // setLoading(false);
     }
   };
   useEffect(() => {
@@ -90,9 +83,9 @@ function Search() {
                     intersectingElements[card] ? "active" : ""
                   }`}
                   style={{
-                    animationDelay: `${index / 10 + 0.3}s`,
+                    animationDelay: `${index / 10 + 0.1}s`,
                   }}
-                  onClick={() => navigate(`/movie/detail/${movie.id}`)}
+                  onClick={() => navigate(`/${activeTab}/detail/${movie.id}`)}
                 >
                   <MovieItems movie={movie} />
                 </div>

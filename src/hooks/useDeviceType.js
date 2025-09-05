@@ -5,7 +5,6 @@ const useDeviceType = () => {
 
   const checkDevice = () => {
     if (window.innerWidth <= 768) {
-      // Sesuaikan breakpoint jika perlu
       setIsMobile(true);
     } else {
       setIsMobile(false);
@@ -13,11 +12,11 @@ const useDeviceType = () => {
   };
 
   useEffect(() => {
-    checkDevice(); // Pertama kali check ukuran layar
-    window.addEventListener("resize", checkDevice); // Tambahkan event listener untuk resize
+    checkDevice();
+    window.addEventListener("resize", checkDevice);
 
     return () => {
-      window.removeEventListener("resize", checkDevice); // Bersihkan event listener saat unmount
+      window.removeEventListener("resize", checkDevice);
     };
   }, []);
 

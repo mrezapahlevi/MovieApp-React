@@ -13,8 +13,7 @@ const api = () =>
       Authorization: `Bearer ${API_KEY}`,
     },
     params: {
-      // language: "ja-JP",
-      include_adult: true,
+      language: "en-US",
     },
   });
 

@@ -17,10 +17,11 @@
 
 #movie-video .video-container {
   position: relative;
-  padding-bottom: 56.25%; /* 16:9 aspect ratio */
-  height: 0;
+  width: 100%;
+  max-width: 900px; /* Ganti sesuai seberapa kecil yang kamu mau */
+  aspect-ratio: 16 / 9; /* Modern CSS */
+  margin: 0 auto; /* center horizontally */
   overflow: hidden;
-  background-color: #000;
   border-radius: 8px;
 }
 
